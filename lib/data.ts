@@ -79,4 +79,4 @@ export const PROPOSAL = {
   hotResponseMinutes: 15,
 } as const;
 
-export const SLIDER = { min: 4, max: 12 } as const;
+export const SLIDER = { min: 4, max: 36 } as const;

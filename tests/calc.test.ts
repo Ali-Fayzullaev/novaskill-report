@@ -66,7 +66,7 @@ describe("нагрузка и статус", () => {
     expect(statuses).toEqual([
       "deficit", "deficit", "deficit", // 4–6
       "balance", "balance", // 7–8
-      "reserve", "reserve", "reserve", "reserve", // 9–12
+      ...Array.from({length:SLIDER.max-8}, () => "reserve"), // 9–36
     ]);
   });
 

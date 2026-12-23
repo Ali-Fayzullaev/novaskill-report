@@ -45,3 +45,15 @@ Use case: photorealistic-natural. A single premium cinematic full bleed editoria
 ### public/office-3.webp
 
 Use case: photorealistic-natural. A single premium cinematic full bleed editorial photograph, ultra wide 2.2:1 horizontal landscape for a website cover. No text, graphics, logos, watermark, UI, or typography. Moody modern sales office at dusk. Strong composition: entire LEFT 45% is very dark charcoal out-of-focus negative space, all focus on the RIGHT third with face at x=73%, eyes at y=43%. Rich black shadows, cool slate glass reflections, real amber sunset edge light from right, streaks of warm orange bokeh in background, shot on anamorphic lens with subtle film grain and exquisite tactile detail. Candid shot of two colleagues in their 30s looking at a laptop computer together in a glass meeting room on the right. Asian woman team lead in offwhite shirt leaning over a seated bearded man in black. They are engaged smiling slightly as they work, looking downward to left, intense golden hour skyline beyond.
+
+## Второй этап
+
+- Дать директору шесть полноэкранных слайдов с ключевыми выводами и управлением стрелками. Сохранить возможность поменять месяц, воронку и сценарий во время показа.
+- Добавить общий сценарий для отчёта, презентации, ссылки и PDF. Взять за базу 48 ч на 176 контактов. Для 420 и 690 контактов оценить нагрузку пропорционально объёму, явно обозначить допущение. Сравнить выбранную смену с 9,2 менеджера подрядчика и отделить разовую подмену от постоянного резерва.
+- Для воронки дать выбор этапа, анимацию перехода клиентов и конверсию между шагами.
+- Добавить вторую тему, фотографии внутри разделов, анимацию знака, слов и чисел, реакцию кнопок на курсор. Синхронизировать построение графиков с прокруткой и уважать системную настройку уменьшения движения.
+- Подготовить карточку ссылки с абсолютным адресом изображения для Telegram. Проверить экспорт с кириллицей, управление клавиатурой, контраст, скорость загрузки и компоновку вплоть до больших экранов.
+
+### public/evening.webp
+
+Use case: photorealistic-natural. A wide 2:1 single cinematic editorial photograph, a modern high-rise office at blue hour, city lights visible through glass, rich charcoal shadows, streaks of warm amber and soft orange bokeh. A candid medium wide shot of a small sales team of young adult professionals with headsets in profile at their monitors on the RIGHT HALF, viewed through subtle glass reflections. On the right at x=73% in sharp focus a man with short brown hair and glasses wearing a headset looking at a monitor. Tactile, film grain, deep contrast, low light. LEFT half near-black defocused negative space. No words, letterforms, UI, watermark, branding, logos or typography.
