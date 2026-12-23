@@ -1,5 +1,5 @@
 import { CONTRACTOR, LAUNCH, MONTHS, SLIDER, STAFFING, type FunnelId, type MonthId } from "./data";
-import { loadPerManager, loadStatus, staffing } from "./calc";
+import { loadPerManager, loadStatus, staffing, withReserve } from "./calc";
 
 export const days = [
   { id: "normal", label: "Обычный день", contacts: MONTHS[2].contactsPerDay },
@@ -17,7 +17,7 @@ export type Scenario = {
 export const defaults: Scenario = {
   day: "normal",
   managers: staffing.inShift,
-  reserve: 20,
+  reserve: STAFFING.reserveMaxPct,
   month: "august",
   funnel: "hot",
   stage: 3,
@@ -53,7 +53,7 @@ export function forecast({ day, managers, reserve }: Scenario) {
   const required = Math.ceil(hours / STAFFING.usefulHoursPerShift);
   const load = loadPerManager(managers, hours);
   const contractor = loadPerManager(CONTRACTOR.avgInShift, hours);
-  const permanent = Math.max(staffing.baseStaff, Math.round(staffing.baseStaffExact * (1 + reserve / 100)));
+  const permanent = withReserve(staffing.baseStaffExact, reserve).staff;
   return {
     selected,
     hours,

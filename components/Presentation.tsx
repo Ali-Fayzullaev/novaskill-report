@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { CONTRACTOR, EVENING, FUNNELS, MONTHS, PROPOSAL, SPEED } from "@/lib/data";
 import { days, forecast } from "@/lib/scenario";
 import { monthKpi, paidShare, staffing } from "@/lib/calc";
+import { reserveRange } from "@/lib/staffingReport";
 import { fixed, num } from "@/lib/format";
 import { useReport } from "./ReportState";
 import { Icon } from "./ui/Icon";
@@ -29,7 +30,7 @@ function Page({ index }: { index: number }) {
       facts: [
         [staffing.inShift, "в обычной смене"],
         [staffing.baseStaff, "базовый штат"],
-        [staffing.reserveMin + "–" + staffing.reserveMax, "с резервом 15–20%"],
+        [staffing.reserveMin + "–" + staffing.reserveMax, `с резервом ${reserveRange}`],
       ],
     },
     {

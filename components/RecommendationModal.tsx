@@ -4,6 +4,7 @@ import { createContext, useContext, useRef } from "react";
 import { hotToWarmPaidTimes, launchTimes, paidShare, staffing } from "@/lib/calc";
 import { CONTRACTOR, PROPOSAL, SPEED } from "@/lib/data";
 import { Icon } from "./ui/Icon";
+import { weeklySummary } from "@/lib/staffingReport";
 import { num } from "@/lib/format";
 
 const OpenContext = createContext<() => void>(() => {});
@@ -113,10 +114,7 @@ function RecommendationDialog({ dialogRef }: { dialogRef: React.RefObject<HTMLDi
           на {SPEED.within15MinPct}% обращений.
         </p>
 
-        <p className="mt-4">
-          Для всего потока нужно {staffing.baseStaff} менеджеров при графике 5/2 или {staffing.reserveMin}–
-          {staffing.reserveMax} с резервом.
-        </p>
+        <p className="mt-4">{weeklySummary}</p>
         <h3 className="mt-6 font-semibold">Почему</h3>
         <ul className="mt-2 flex list-disc flex-col gap-2 pl-5 marker:text-quiet">
           <li>

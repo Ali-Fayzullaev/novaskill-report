@@ -3,25 +3,27 @@ import fonts from "pdfmake/build/vfs_fonts";
 import type { Content, TDocumentDefinitions } from "pdfmake/interfaces";
 import { FUNNELS, MONTHS, CONTRACTOR, EVENING, SPEED, STAFFING, PROPOSAL } from "./data";
 import { paidShare, staffing } from "./calc";
+import { reserveRange, staffingRows } from "./staffingReport";
 import { num, fixed } from "./format";
 import { forecast, days, scenarioLink, type Scenario } from "./scenario";
 
 const ink = "#17191b";
 const orange = "#c23e10";
 function heading(text: string): Content {
-  return { text, fontSize: 19, bold: true, margin: [0, 16, 0, 6] };
+  return { text, fontSize: 19, bold: true, margin: [0, 12, 0, 5] };
 }
-function table(header: string[], rows: string[][], active = -1): Content {
+function table(header: string[], rows: string[][], active = -1, compact = false): Content {
   return {
+    fontSize: compact ? 10 : 11,
     table: {
-      widths: ["*", 124, 124],
+      widths: compact ? ["*", 144, 54] : ["*", 124, 124],
       body: [header, ...rows].map((row, i) =>
         row.map((text) => ({
           text,
           bold: i === 0 || i === active + 1,
           color: i === 0 ? "#ffffff" : ink,
           fillColor: i === 0 ? ink : i === active + 1 ? "#ffe4d7" : i % 2 ? "#f2f3f1" : "#fafaf9",
-          margin: [6, 3, 4, 3],
+          margin: compact ? [6, 1, 4, 1] : [6, 3, 4, 3],
         })),
       ),
     },
@@ -68,7 +70,7 @@ export function downloadReport(state: Scenario) {
     content: [
       title("Свой отдел продаж"),
       {
-        text: `Начните с вечерней смены. Для всего потока потребуется ${staffing.baseStaff} менеджеров на графике 5/2 или ${staffing.reserveMin}–${staffing.reserveMax} с резервом 15–20%.`,
+        text: `Начните с вечерней смены. Для всего потока потребуется ${staffing.baseStaff} менеджеров на графике 5/2 или ${staffing.reserveMin}–${staffing.reserveMax} с резервом ${reserveRange}.`,
         color: orange,
         fontSize: 15,
         bold: true,
@@ -130,14 +132,22 @@ export function downloadReport(state: Scenario) {
       note(
         `Модель предполагает, что время работы растёт пропорционально числу контактов. База — ${STAFFING.workHoursPerDay} ч на ${days[0].contacts} контактов. Делим часы на ${STAFFING.usefulHoursPerShift} и округляем вверх. Часовой график и фактическое время обработки в пиковые дни неизвестны.`,
       ),
-      heading(`Резерв ${reserve}% · штат ${permanent} чел.`),
-      `Обычная неделя требует ${staffing.shiftsPerWeek} смен по объёму часов. При графике 5/2 это ${num(staffing.baseStaffExact)} ставки. Умножаем на ${fixed(1 + reserve / 100, 2)}, округляем до ближайшего целого, минимум ${staffing.baseStaff}. Резерв учитывает отпуска и болезни. Для пиков рассчитываем разовое усиление отдельно.`,
+      heading("Постоянный штат на обычную неделю"),
+      table(
+        ["Показатель", "Расчёт", "Итог"],
+        staffingRows.map(({ label, formula, result }) => [label, formula, result]),
+        -1,
+        true,
+      ),
+      note(
+        `Выбран резерв ${reserve}%. Получаем ${num(staffing.baseStaffExact)} × ${fixed(1 + reserve / 100, 2)} ≈ ${permanent} чел. Округляем до ближайшего целого, минимум ${staffing.baseStaff}.`,
+      ),
       {
         text: "Открыть этот сценарий в интерактивном отчёте",
         link: scenarioLink(location.href, state),
         color: orange,
         decoration: "underline",
-        margin: [0, 20, 0, 0],
+        margin: [0, 8, 0, 0],
       },
     ],
   };

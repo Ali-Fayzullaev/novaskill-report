@@ -10,38 +10,16 @@ import { Section } from "@/components/ui/Section";
 import { StatusBadge } from "@/components/ui/StatusBadge";
 import { BALANCE_MAX_HOURS, BALANCE_MIN_HOURS, launchTimes, staffing, type LoadStatus } from "@/lib/calc";
 import { CONTRACTOR, SLIDER, STAFFING } from "@/lib/data";
+import { staffingRows, weeklySummary } from "@/lib/staffingReport";
 import { fixed, num, plural } from "@/lib/format";
 
-const { workHoursPerDay, usefulHoursPerShift, daysPerWeek, maxShiftsPerWeek, baseShiftsPerWeek } = STAFFING;
+const { workHoursPerDay, usefulHoursPerShift } = STAFFING;
 
 const STATUS_TEXT: Record<LoadStatus, string> = {
   deficit: "Команда не успевает: на человека приходится больше полезных часов, чем есть в смене.",
   balance: "Команда справляется с выбранным потоком без большого простоя.",
   reserve: "У команды есть запас времени.",
 };
-
-const FORMULAS = [
-  {
-    label: "В смене",
-    formula: `${workHoursPerDay} ч / ${usefulHoursPerShift} ч = ${num(staffing.inShiftExact, 2)}`,
-    result: `${staffing.inShift}`,
-  },
-  {
-    label: "Смен в неделю по объёму работы",
-    formula: `${workHoursPerDay} ч × ${daysPerWeek} дней / ${usefulHoursPerShift} ч`,
-    result: `${staffing.shiftsPerWeek}`,
-  },
-  {
-    label: `Минимум по часам, ${maxShiftsPerWeek} смен на человека`,
-    formula: `${staffing.shiftsPerWeek} / ${maxShiftsPerWeek}`,
-    result: `${staffing.minStaff}`,
-  },
-  {
-    label: "Базовый штат, график 5/2",
-    formula: `${staffing.shiftsPerWeek} / ${baseShiftsPerWeek} = ${num(staffing.baseStaffExact)}`,
-    result: `${staffing.baseStaff}`,
-  },
-];
 
 function track(value: number, min: number, max: number) {
   return { "--fill": `calc(16px + (100% - 32px) * ${(value - min) / (max - min)})` } as React.CSSProperties;
@@ -136,7 +114,7 @@ export function StaffingSection() {
               {missing ? `Нужно добавить ещё ${missing} чел. на этот день.` : STATUS_TEXT[status]}
             </p>
             <p className="mt-3 text-sm text-muted">
-              {num(hours)} ч / {managers} ≈ {fixed(load)} ч. Баланс от {BALANCE_MIN_HOURS} до{" "}
+              {num(hours)} ч / {managers} чел. ≈ {fixed(load)} ч. Баланс от {BALANCE_MIN_HOURS} до{" "}
               {BALANCE_MAX_HOURS} ч. Выше — дефицит, ниже — резерв.
             </p>
           </div>
@@ -167,13 +145,13 @@ export function StaffingSection() {
             ближайшего целого, минимум {staffing.baseStaff}. Считаем от обычного дня.
           </p>
           <dl className="mt-3 divide-y divide-line">
-            {FORMULAS.map((row) => (
+            {staffingRows.map((row) => (
               <div key={row.label} className="formula">
                 <dt>
                   {row.label}
                   <small>{row.formula}</small>
                 </dt>
-                <dd>{row.result}</dd>
+                <dd className="whitespace-nowrap">{row.result}</dd>
               </div>
             ))}
           </dl>
@@ -212,11 +190,9 @@ export function StaffingSection() {
           <p>
             Для {days[0].contacts} контактов берём {workHoursPerDay} часов. В выбранном сценарии это{" "}
             {workHoursPerDay} × {selected.contacts} / {days[0].contacts} ≈ {num(hours)} ч. Делим на{" "}
-            {usefulHoursPerShift} и округляем вверх. Для ежедневного выхода по {staffing.inShift} человек
-            потребуется {staffing.inShift * daysPerWeek} смен в неделю, то есть{" "}
-            {Math.ceil((staffing.inShift * daysPerWeek) / maxShiftsPerWeek)} человек при шести сменах и{" "}
-            {staffing.baseStaff} при пяти. Минимум по объёму часов допускает дробные смены.
+            {usefulHoursPerShift} и округляем вверх.
           </p>
+          <p>Для постоянного штата берём обычную неделю. {weeklySummary}</p>
         </details>
         <ScenarioActions />
         <button className="text-link reset" onClick={() => update(defaults)}>

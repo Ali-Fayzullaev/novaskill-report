@@ -10,35 +10,55 @@ import {
   loadStatus,
   monthKpi,
 } from "@/lib/calc";
+import { staffingRows } from "@/lib/staffingReport";
 import { SLIDER, STAFFING } from "@/lib/data";
 import { fixed, num, plural, signedPct } from "@/lib/format";
 
 describe("расчёт штата", () => {
   const plan = calcStaffing();
 
-  it("48 ч / 7 ч = 7 менеджеров в смене", () => {
+  it("48 ч / 7 ч = 6,86 → 7 менеджеров в смене", () => {
     expect(plan.inShiftExact).toBeCloseTo(6.857, 3);
     expect(plan.inShift).toBe(7);
   });
 
-  it("за неделю нужно 48 смен", () => {
-    expect(plan.shiftsPerWeek).toBe(48);
+  it("по 7 человек каждый день дают 49 целых смен в неделю", () => {
+    expect(plan.shiftsPerWeek).toBe(49);
   });
 
-  it("при 6 сменах на человека достаточно 8 человек", () => {
-    expect(plan.minStaff).toBe(8);
+  it("при 6 сменах на человека нужно минимум 9 человек", () => {
+    expect(plan.minStaffExact).toBeCloseTo(49 / 6);
+    expect(plan.minStaff).toBe(9);
   });
 
-  it("при графике 5/2 нужно 9,6, то есть 10 человек", () => {
-    expect(plan.baseStaffExact).toBeCloseTo(9.6);
+  it("при графике 5/2 нужно 9,8, то есть 10 человек", () => {
+    expect(plan.baseStaffExact).toBeCloseTo(9.8);
     expect(plan.baseStaff).toBe(10);
   });
 
   it("с резервом 15–20% получается 11–12 человек", () => {
-    expect(plan.reserveMinExact).toBeCloseTo(11.04);
-    expect(plan.reserveMaxExact).toBeCloseTo(11.52);
+    expect(plan.reserveMinExact).toBeCloseTo(11.27);
+    expect(plan.reserveMaxExact).toBeCloseTo(11.76);
     expect(plan.reserveMin).toBe(11);
     expect(plan.reserveMax).toBe(12);
+  });
+
+  it("округляет состав смены до умножения на число рабочих дней", () => {
+    const shortWeek = calcStaffing({ ...STAFFING, workHoursPerDay: 43, daysPerWeek: 5 });
+    expect(shortWeek.inShift).toBe(7);
+    expect(shortWeek.shiftsPerWeek).toBe(35);
+    expect(shortWeek.minStaff).toBe(6);
+    expect(shortWeek.baseStaff).toBe(7);
+  });
+
+  it("показывает одинаковые формулы в таблице и PDF", () => {
+    expect(staffingRows.map(({ formula, result }) => [formula, result])).toEqual([
+      ["48 ч / 7 ч = 6,86", "7"],
+      ["7 человек × 7 дней", "49"],
+      ["49 / 6 = 8,2", "9"],
+      ["49 / 5 = 9,8", "10"],
+      ["9,8 × (1,15–1,20)", "11–12"],
+    ]);
   });
 
   it("пересчитывается при другом объёме работы", () => {
@@ -117,7 +137,7 @@ describe("форматирование", () => {
     expect(num(10)).toBe("10");
     expect(num(100, 0)).toBe("100");
     expect(num(6.857)).toBe("6,9");
-    expect(num(11.04, 2)).toBe("11,04");
+    expect(num(11.27, 2)).toBe("11,27");
     expect(fixed(6)).toBe("6,0");
     expect(signedPct(38)).toBe("+38%");
   });

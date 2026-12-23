@@ -33,6 +33,7 @@ export type StaffingPlan = {
   inShiftExact: number;
   inShift: number;
   shiftsPerWeek: number;
+  minStaffExact: number;
   /** Минимум людей при максимальном числе смен на человека. */
   minStaff: number;
   baseStaffExact: number;
@@ -44,28 +45,33 @@ export type StaffingPlan = {
   reserveMax: number;
 };
 
-/**
- * Потребность в людях округляется вверх: дробного менеджера не нанять.
- * Резерв считается от точного базового штата (9,6, а не 10), чтобы не округлять
- * дважды, и даёт диапазон, поэтому его края округляются до ближайшего целого.
- */
+/** Резерв применяем к точной потребности по графику 5/2. */
+export function withReserve(base: number, percent: number) {
+  const exact = (base * (100 + percent)) / 100;
+  return { exact, staff: Math.max(Math.ceil(base), Math.round(exact)) };
+}
+
+/** Каждый день нужно закрыть целиком, поэтому сначала округляем состав смены. */
 export function calcStaffing(input: StaffingInput = STAFFING): StaffingPlan {
   const inShiftExact = input.workHoursPerDay / input.usefulHoursPerShift;
-  const shiftsPerWeek = Math.ceil((input.workHoursPerDay * input.daysPerWeek) / input.usefulHoursPerShift);
+  const inShift = Math.ceil(inShiftExact);
+  const shiftsPerWeek = inShift * input.daysPerWeek;
+  const minStaffExact = shiftsPerWeek / input.maxShiftsPerWeek;
   const baseStaffExact = shiftsPerWeek / input.baseShiftsPerWeek;
-  const reserveMinExact = (baseStaffExact * (100 + input.reserveMinPct)) / 100;
-  const reserveMaxExact = (baseStaffExact * (100 + input.reserveMaxPct)) / 100;
+  const min = withReserve(baseStaffExact, input.reserveMinPct);
+  const max = withReserve(baseStaffExact, input.reserveMaxPct);
   return {
     inShiftExact,
-    inShift: Math.ceil(inShiftExact),
+    inShift,
     shiftsPerWeek,
-    minStaff: Math.ceil(shiftsPerWeek / input.maxShiftsPerWeek),
+    minStaffExact,
+    minStaff: Math.ceil(minStaffExact),
     baseStaffExact,
     baseStaff: Math.ceil(baseStaffExact),
-    reserveMinExact,
-    reserveMaxExact,
-    reserveMin: Math.round(reserveMinExact),
-    reserveMax: Math.round(reserveMaxExact),
+    reserveMinExact: min.exact,
+    reserveMaxExact: max.exact,
+    reserveMin: min.staff,
+    reserveMax: max.staff,
   };
 }
 

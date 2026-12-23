@@ -2,6 +2,7 @@ import { RecommendationButton } from "./RecommendationModal";
 import { Section } from "./ui/Section";
 import { staffing, launchTimes } from "@/lib/calc";
 import { PROPOSAL } from "@/lib/data";
+import { reserveRange } from "@/lib/staffingReport";
 import { num } from "@/lib/format";
 
 const points = [
@@ -24,7 +25,7 @@ export function RecommendationSection() {
     <Section
       id="recommendation"
       title="Начните с вечернего пилота"
-      lead={`Для всего потока при графике 5/2 нужно ${staffing.baseStaff} человек, с резервом — ${staffing.reserveMin}–${staffing.reserveMax}. Сначала проверьте, как скорость ответа влияет на оплаты.`}
+      lead={`Для всего потока при графике 5/2 нужно ${staffing.baseStaff} человек, с резервом ${reserveRange} — ${staffing.reserveMin}–${staffing.reserveMax}. Сначала проверьте, как скорость ответа влияет на оплаты.`}
     >
       <ol className="steps reveal">
         {points.map(([title, text], i) => (

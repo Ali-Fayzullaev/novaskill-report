@@ -21,6 +21,14 @@ describe("Сценарий отчёта", () => {
     expect(forecast({ ...defaults, reserve: 15 }).permanent).toBe(11);
     expect(forecast({ ...defaults, reserve: 15 }).required).toBe(7);
   });
+  it("считает резерв от 9,8 ставки и при смене сценария", () => {
+    for (const day of ["normal", "launch", "peak"] as const) {
+      expect(forecast({ ...defaults, day, reserve: 17 }).permanent).toBe(11);
+      expect(forecast({ ...defaults, day, reserve: 18 }).permanent).toBe(12);
+      expect(forecast({ ...defaults, day, reserve: 20 }).permanent).toBe(12);
+    }
+  });
+
   it("Восстанавливает все параметры из ссылки", () => {
     const sample: Scenario = {
       day: "peak",
