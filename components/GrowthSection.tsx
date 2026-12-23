@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { Counter } from "./ui/Counter";
+import { useReport } from "./ReportState";
 import { MonthlyBars } from "@/components/charts/MonthlyBars";
 import { Card } from "@/components/ui/Card";
 import { Section } from "@/components/ui/Section";
@@ -16,7 +17,11 @@ const LAUNCH_FACTS = [
 ];
 
 export function GrowthSection() {
-  const [monthId, setMonthId] = useState<MonthId>("august");
+  const {
+    state: { month: monthId },
+    update,
+  } = useReport();
+  const setMonthId = (month: MonthId) => update({ month });
   const kpi = monthKpi(monthId);
   const previous = MONTHS[MONTHS.findIndex((m) => m.id === monthId) - 1];
   const growth = (pct: number | null) =>
@@ -58,7 +63,9 @@ export function GrowthSection() {
         </h3>
         {LAUNCH_FACTS.map((fact) => (
           <p key={fact.label}>
-            <strong>{fact.value}</strong>
+            <strong>
+              <Counter value={fact.value} />
+            </strong>
             {fact.label}
           </p>
         ))}
@@ -73,7 +80,7 @@ function Kpi({ label, value, note }: { label: string; value: string; note?: stri
       <dt>{label}</dt>
       <dd>
         <strong className="changed" key={value}>
-          {value}
+          <Counter value={value} />
         </strong>{" "}
         {note && <small>{note}</small>}
       </dd>

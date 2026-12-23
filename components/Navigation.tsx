@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { Presentation } from "./Presentation";
 import { Icon } from "./ui/Icon";
 
 const links = [
@@ -21,11 +22,20 @@ export function Brand() {
 }
 
 export function Navigation() {
+  const [dark, setDark] = useState(false);
+  function theme(next: boolean) {
+    document.documentElement.dataset.theme = next ? "dark" : "light";
+    setDark(next);
+    try {
+      localStorage.setItem("nova-theme", next ? "dark" : "light");
+    } catch {}
+  }
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("top");
   const toggle = useRef<HTMLButtonElement>(null);
   const nav = useRef<HTMLElement>(null);
   useEffect(() => {
+    const init = requestAnimationFrame(() => setDark(document.documentElement.dataset.theme === "dark"));
     const bar = nav.current!;
     const sections = links.map(([id]) => document.getElementById(id)!);
     const observer = new IntersectionObserver(
@@ -51,6 +61,7 @@ export function Navigation() {
     window.addEventListener("scroll", update, { passive: true });
     window.addEventListener("resize", update);
     return () => {
+      cancelAnimationFrame(init);
       observer.disconnect();
       window.removeEventListener("scroll", update);
       window.removeEventListener("resize", update);
@@ -65,13 +76,13 @@ export function Navigation() {
         if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false);
       }}
       onKeyDown={(e) => {
-        if (e.key === "Escape") {
+        if (e.key === "Escape" && open) {
           setOpen(false);
           toggle.current?.focus();
         }
       }}
       onClick={(e) => {
-        if ((e.target as Element).closest("a")) setOpen(false);
+        if ((e.target as Element).closest("a,.tools")) setOpen(false);
       }}
     >
       <div className="wrap">
@@ -87,12 +98,22 @@ export function Navigation() {
           <Icon name={open ? "close" : "menu"} />
         </button>
         <div id="links">
-          {links.map(([id, label], index) => (
+          {links.map(([id, label]) => (
             <a key={id} href={"#" + id} aria-current={id === active ? "location" : undefined}>
               {label}
-              {index === links.length - 1 && <Icon name="diagonal" />}
             </a>
           ))}
+        </div>
+        <div className="tools">
+          <button
+            title={dark ? "Светлая тема" : "Тёмная тема"}
+            aria-label={dark ? "Светлая тема" : "Тёмная тема"}
+            className="theme-button"
+            onClick={() => theme(!dark)}
+          >
+            <Icon name={dark ? "sun" : "moon"} />
+          </button>
+          <Presentation />
         </div>
       </div>
     </nav>

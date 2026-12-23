@@ -114,9 +114,9 @@ footer .wrap {
   font-weight: 500;
   flex: 1;
 }
-#links a:first-child,
-#links a:last-child {
-  margin-left: auto;
+#links {
+  justify-content: center;
+  gap: clamp(18px, 2.25vw, 48px);
 }
 #links a {
   position: relative;
@@ -124,7 +124,7 @@ footer .wrap {
   color: #ffffffda;
   transition: color 0.25s;
 }
-#links a:not(:last-child)::after {
+#links a::after {
   content: "";
   position: absolute;
   bottom: 3px;
@@ -143,26 +143,9 @@ footer .wrap {
 #links a:is(:hover, [aria-current])::after {
   transform: scaleX(1);
 }
-#links a:last-child {
-  display: flex;
-  align-items: center;
-  gap: 15px;
-  color: white;
-  border: 1px solid #ffffff80;
-  border-radius: 40px;
-  padding: 11px 19px;
-  transition:
-    background 0.25s,
-    color 0.25s;
-}
-#links a:last-child svg {
-  width: 17px;
-  height: 17px;
-}
-#links a:last-child:is(:hover, [aria-current]),
 .circle:hover {
   background: white;
-  color: var(--color-ink);
+  color: #171819;
 }
 .circle {
   display: grid;
@@ -254,12 +237,12 @@ h1 span {
   margin-bottom: -0.18em;
 }
 h1 b {
-  display: block;
+  display: inline-block;
   font-weight: inherit;
   animation: headline 0.85s var(--ease) both;
 }
 h1 span + span b {
-  animation-delay: 0.09s;
+  animation-delay: 0.16s;
 }
 h1 i {
   font-style: normal;
@@ -382,7 +365,7 @@ h1 i {
   padding: clamp(24px, 2.65vw, 48px);
   border: 1px solid var(--color-line);
   border-radius: 24px;
-  background: white;
+  background: var(--color-card);
   min-width: 0;
 }
 .segments {
@@ -390,7 +373,7 @@ h1 i {
   padding: 4px;
   border: 1px solid var(--color-line);
   border-radius: 40px;
-  background: #fff;
+  background: var(--color-card);
   font-size: 14px;
   font-weight: 500;
 }
@@ -608,7 +591,7 @@ h1 i {
   display: inline-block;
 }
 .speed-list p,
-.funnel-bars li > div:first-child {
+.funnel-bars li > button {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -1044,7 +1027,7 @@ h1 i {
   white-space: nowrap;
   letter-spacing: -0.05em;
 }
-.highlights span {
+.highlights a > span {
   grid-column: 1/-1;
   color: var(--color-muted);
   font-size: clamp(14px, 1.07vw, 18px);
@@ -1207,7 +1190,7 @@ dialog::backdrop {
     gap: 18px;
   }
 }
-@media (max-width: 880px) {
+@media (max-width: 1030px) {
   .menu {
     display: grid;
     border: 0;
@@ -1229,10 +1212,7 @@ dialog::backdrop {
   #links a:last-child {
     margin: 0;
   }
-  #links a:last-child {
-    margin-top: 14px;
-    justify-content: space-between;
-  }
+
   .highlights {
     grid-template-columns: repeat(2, 1fr);
     gap: 30px 0;
@@ -1337,7 +1317,7 @@ dialog::backdrop {
   .highlights svg {
     width: 20px;
   }
-  .highlights span {
+  .highlights a > span {
     font-size: 13px;
   }
   footer .wrap {

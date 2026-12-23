@@ -1,5 +1,6 @@
 "use client";
 
+import { Counter } from "./ui/Counter";
 import Image from "next/image";
 import { useState } from "react";
 import { RecommendationButton } from "./RecommendationModal";
@@ -17,6 +18,7 @@ const facts = [
 const photos = ["Менеджер в гарнитуре", "Звонок клиенту", "Обсуждение результатов"];
 
 export function Hero() {
+  const [loaded, setLoaded] = useState(false);
   const [slide, setSlide] = useState(0);
   function move(step: number) {
     setSlide((i) => (i + step + photos.length) % photos.length);
@@ -25,12 +27,15 @@ export function Hero() {
     <>
       <header className="cover">
         <div className="photos">
-          {photos.map((alt, i) => (
+          {(loaded || slide !== 0 ? photos : photos.slice(0, 1)).map((alt, i) => (
             <Image
               key={alt}
+              onLoad={i === 0 ? () => setLoaded(true) : undefined}
+              onError={i === 0 ? () => setLoaded(true) : undefined}
               alt={alt}
               aria-hidden={i !== slide}
               className={i === slide ? "current" : ""}
+              decoding={i === 0 ? "auto" : "sync"}
               fill
               unoptimized
               fetchPriority={i === 0 ? "high" : "low"}
@@ -46,7 +51,7 @@ export function Hero() {
             </p>
             <h1>
               <span>
-                <b>Свой отдел</b>
+                <b>Свой</b> <b>отдел</b>
               </span>{" "}
               <span>
                 <b>
@@ -87,7 +92,9 @@ export function Hero() {
         {facts.map(([icon, value, label, section]) => (
           <a key={label} href={"#" + section + "-section"}>
             <Icon name={icon} />
-            <strong>{value}</strong>
+            <strong>
+              <Counter value={value} />
+            </strong>
             <span>{label}</span>
           </a>
         ))}

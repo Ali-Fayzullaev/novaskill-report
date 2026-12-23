@@ -1,3 +1,4 @@
+import { Counter } from "./ui/Counter";
 import { Section } from "@/components/ui/Section";
 import { CONTRACTOR, EVENING, SPEED } from "@/lib/data";
 import { num } from "@/lib/format";
@@ -23,7 +24,9 @@ export function SpeedSection() {
               <circle cx="60" cy="60" r="55" />
               <circle cx="60" cy="60" r="55" pathLength="100" strokeDasharray={EVENING.sharePct + " 100"} />
             </svg>
-            <strong>{EVENING.sharePct}%</strong>
+            <strong>
+              <Counter value={EVENING.sharePct + "%"} />
+            </strong>
           </div>
           <div>
             <h3>
@@ -41,7 +44,9 @@ export function SpeedSection() {
             <div key={s.label}>
               <p>
                 {s.label}
-                <strong>{s.value}%</strong>
+                <strong>
+                  <Counter value={s.value + "%"} />
+                </strong>
               </p>
               <div className="meter">
                 <i style={{ width: s.value + "%" }} />

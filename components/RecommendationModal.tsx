@@ -22,7 +22,25 @@ export function RecommendationProvider({ children }: { children: React.ReactNode
 export function RecommendationButton() {
   const open = useContext(OpenContext);
   return (
-    <button type="button" aria-haspopup="dialog" onClick={open} className="cta">
+    <button
+      type="button"
+      aria-haspopup="dialog"
+      onPointerMove={(e) => {
+        if (e.pointerType !== "mouse") return;
+        const el = e.currentTarget;
+        const rect = el.getBoundingClientRect();
+        el.style.setProperty(
+          "--magnet",
+          (e.clientX - rect.left - rect.width / 2) * 0.055 +
+            "px " +
+            (e.clientY - rect.top - rect.height / 2) * 0.14 +
+            "px",
+        );
+      }}
+      onPointerLeave={(e) => e.currentTarget.style.removeProperty("--magnet")}
+      onClick={open}
+      className="cta"
+    >
       Показать рекомендацию <Icon name="diagonal" />
     </button>
   );

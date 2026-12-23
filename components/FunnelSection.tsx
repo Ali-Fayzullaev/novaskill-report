@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { useReport } from "./ReportState";
 import { FunnelBars } from "@/components/charts/FunnelBars";
 import { Card } from "@/components/ui/Card";
 import { Section } from "@/components/ui/Section";
@@ -24,36 +25,78 @@ const SUMMARY: Record<FunnelId, string> = {
 };
 
 export function FunnelSection() {
-  const [funnelId, setFunnelId] = useState<FunnelId>("hot");
+  const {
+    state: { funnel: funnelId, stage },
+    update,
+  } = useReport();
+  const [playing, setPlaying] = useState(false);
+  useEffect(() => {
+    if (!playing) return;
+    const timer = setTimeout(() => {
+      if (stage < 3) update({ stage: stage + 1 });
+      if (stage >= 2) setPlaying(false);
+    }, 1500);
+    return () => clearTimeout(timer);
+  }, [playing, stage, update]);
+  const stages = FUNNELS[funnelId].stages;
+  const current = stages[stage];
+  const previous = stages[stage - 1];
   return (
     <Section
       id="funnel"
       title={`Горячие заявки оплачивают в ${num(hotToWarmPaidTimes, 0)} раз чаще`}
       lead={`${paidShare("hot")} полных оплат из 100 против ${paidShare("warm")} у тёплых контактов. Горячие заявки стоит взять в пилот первыми.`}
       control={
-        <SegmentedControl legend="Воронка" options={OPTIONS} value={funnelId} onChange={setFunnelId} />
+        <SegmentedControl
+          legend="Воронка"
+          options={OPTIONS}
+          value={funnelId}
+          onChange={(funnel) => {
+            setPlaying(false);
+            update({ funnel });
+          }}
+        />
       }
     >
       <Card className="funnel-panel">
-        <FunnelBars
-          stages={FUNNELS[funnelId].stages}
-          label={`Воронка: ${FUNNELS[funnelId].label.toLowerCase()}`}
-        />
+        <div>
+          <FunnelBars
+            stages={stages}
+            selected={stage}
+            select={(stage) => {
+              setPlaying(false);
+              update({ stage });
+            }}
+            label={`Воронка: ${FUNNELS[funnelId].label.toLowerCase()}`}
+          />
+          <button
+            className="text-link mt-5"
+            onClick={() => {
+              if (!playing) update({ stage: 0 });
+              setPlaying(!playing);
+            }}
+          >
+            {playing ? "Остановить показ" : "Показать путь 100 клиентов →"}
+          </button>
+        </div>
         <div className="paid" aria-live="polite">
           <div aria-hidden className="dots">
             {Array.from({ length: 100 }, (_, i) => (
               <i
                 key={i}
-                className={i < paidShare(funnelId) ? "lit" : ""}
-                style={{ transitionDelay: i * 6 + "ms" }}
+                className={i < current.value ? "lit" : ""}
+                style={{ transitionDelay: (i % 10) * 25 + "ms" }}
               />
             ))}
           </div>
           <div>
-            <strong className="changed" key={funnelId}>
-              {paidShare(funnelId)}%
+            <strong className="changed" key={funnelId + stage}>
+              {current.value}%
             </strong>
-            <p>{SUMMARY[funnelId]}</p>
+            <p>{stage === 3 ? SUMMARY[funnelId] : current.label + " · " + current.value + " из 100"}</p>
+            {previous && (
+              <small>С прошлого этапа перешли {num((current.value / previous.value) * 100)}%</small>
+            )}
           </div>
         </div>
       </Card>

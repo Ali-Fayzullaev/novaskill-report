@@ -20,7 +20,13 @@ export function Section({ id, title, lead, children, control }: Props) {
         <header className="section-head reveal">
           <div>
             <p className="eyebrow">{sections[id]}</p>
-            <h2 id={id}>{title}</h2>
+            <h2 id={id}>
+              {title.split(" ").map((word, i) => (
+                <span key={i} className="word" style={{ animationDelay: i * 48 + "ms" }}>
+                  {word}{" "}
+                </span>
+              ))}
+            </h2>
             <p className="lead">{lead}</p>
           </div>
           {control}
