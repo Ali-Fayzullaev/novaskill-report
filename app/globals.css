@@ -162,49 +162,7 @@ footer .wrap {
 .menu {
   display: none;
 }
-.cover {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  color: white;
-  background: #0b0c0d;
-}
-.cover .wrap {
-  display: flex;
-  flex-direction: column;
-  min-height: clamp(670px, 79svh, 920px);
-  padding-top: var(--nav);
-}
-.photos,
-.cover::after {
-  position: absolute;
-  inset: 0;
-  z-index: -2;
-}
-.photos img {
-  object-fit: cover;
-  object-position: 44% 42%;
-  opacity: 0;
-  transform: scale(1.07);
-  transition:
-    opacity 0.85s,
-    transform 1.6s var(--ease);
-}
-.photos .current {
-  opacity: 1;
-  transform: none;
-}
-.cover::after {
-  content: "";
-  z-index: -1;
-  background:
-    linear-gradient(180deg, #0507089c, transparent 30%, transparent 64%, #07080a9c),
-    linear-gradient(90deg, #080a0c99, #080a0c64 40%, transparent 68%);
-}
-.intro {
-  margin-block: auto;
-  padding: clamp(44px, 4.5vw, 84px) 0 30px;
-}
+
 .eyebrow {
   display: flex;
   align-items: center;
@@ -287,16 +245,11 @@ h1 i {
 .intro .cta {
   margin-top: 32px;
 }
-.cover-bottom,
-.slides,
 .scroll-link {
   display: flex;
   align-items: center;
 }
-.cover-bottom {
-  justify-content: space-between;
-  padding: 12px 0 32px;
-}
+
 .scroll-link {
   gap: 12px;
   font-size: 14px;
@@ -305,29 +258,6 @@ h1 i {
 .scroll-link svg {
   animation: down 2.5s ease-in-out infinite;
 }
-.slides {
-  gap: 12px;
-  font-size: 14px;
-  font-weight: 500;
-  font-variant-numeric: tabular-nums;
-}
-.rail {
-  height: 2px;
-  width: 105px;
-  background: #ffffff59;
-}
-.rail i {
-  display: block;
-  width: 33.333%;
-  height: 100%;
-  background: var(--color-accent);
-  transition: transform 0.65s var(--ease);
-}
-.slides > span:last-of-type {
-  color: #ffffffbd;
-  margin-right: 14px;
-}
-
 .chapter {
   padding-block: clamp(62px, 6vw, 104px);
 }
@@ -400,20 +330,9 @@ h1 i {
   border-radius: 30px;
   transition: color 0.3s;
 }
-.growth-panel {
-  display: grid;
-  grid-template-columns: 1fr 1.25fr 1.25fr;
-  gap: 4%;
-}
-.monthly {
-  display: grid;
-  gap: 20px;
-  border-right: 1px solid var(--color-line);
-}
 .monthly dt,
 .launch,
-.paid p,
-.columns button {
+.paid p {
   color: var(--color-muted);
   font-size: 15px;
 }
@@ -425,65 +344,6 @@ h1 i {
   letter-spacing: -0.055em;
   line-height: 1.15;
   font-weight: 560;
-}
-.monthly small {
-  margin-left: 6px;
-  vertical-align: 4px;
-  font-size: 14px;
-  color: #18734e;
-}
-.month-plot {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-.columns {
-  display: flex;
-  flex: 1;
-  min-height: 220px;
-  position: relative;
-}
-.columns::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 32px;
-  background: repeating-linear-gradient(to top, var(--color-track) 0 1px, transparent 1px 25%);
-}
-.columns button {
-  position: relative;
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: end;
-  gap: 10px;
-}
-.column {
-  position: relative;
-  width: 60%;
-  max-width: 78px;
-  background: #d7dad8;
-  border-radius: 9px 9px 0 0;
-  transform-origin: bottom;
-  transition: background 0.4s;
-}
-.column strong {
-  position: absolute;
-  bottom: calc(100% + 6px);
-  left: 0;
-  width: 100%;
-  font-size: 18px;
-  font-weight: 550;
-  color: var(--color-ink);
-}
-.columns button:hover .column {
-  background: #ffb698;
-}
-.columns button[aria-pressed="true"] .column {
-  background: var(--color-accent);
-}
-.entered .column {
-  animation: climb 0.8s var(--ease) both;
 }
 .launch {
   display: grid;
@@ -519,7 +379,6 @@ h1 i {
   background: #181a1b;
   color: white;
 }
-#speed-section .lead,
 #recommendation-section .lead,
 .evening p,
 .steps p,
@@ -800,9 +659,6 @@ h1 i {
 }
 
 @media (max-width: 1120px) {
-  .monthly {
-    border-right: none;
-  }
   .launch p {
     display: block;
   }
@@ -830,20 +686,6 @@ h1 i {
   }
 }
 @media (max-width: 900px) {
-  .growth-panel {
-    grid-template-columns: 1fr 1fr;
-    gap: 28px;
-  }
-  .monthly {
-    grid-column: 1/-1;
-    grid-template-columns: repeat(3, 1fr);
-    border-bottom: 1px solid var(--color-line);
-    padding-bottom: 20px;
-  }
-  .monthly small {
-    display: block;
-    margin: 0;
-  }
   .steps {
     gap: 24px;
   }
@@ -869,41 +711,11 @@ h1 i {
     padding: 21px 16px;
     border-radius: 18px;
   }
-  .monthly,
-  .growth-panel,
   .speed-grid,
   .funnel-panel,
   .steps {
     grid-template-columns: 1fr;
     gap: 28px;
-  }
-  .monthly {
-    gap: 15px;
-  }
-  .monthly dt {
-    max-width: 66%;
-  }
-  .monthly > div {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 14px;
-  }
-  .monthly dd {
-    text-align: right;
-    flex: none;
-  }
-  .monthly small {
-    font-size: 13px;
-  }
-  .monthly strong {
-    font-size: 30px;
-  }
-  .columns {
-    min-height: 178px;
-  }
-  .column {
-    max-width: 62px;
   }
   .launch {
     grid-template-columns: repeat(3, 1fr);
@@ -1098,19 +910,9 @@ footer .circle {
     transform: translateY(22px);
   }
 }
-@keyframes zoom {
-  from {
-    scale: 1.07;
-  }
-}
 @keyframes down {
   50% {
     translate: 0 5px;
-  }
-}
-@keyframes parallax {
-  to {
-    transform: translateY(18%);
   }
 }
 @keyframes grow {
@@ -1118,14 +920,8 @@ footer .circle {
     transform: scaleX(0);
   }
 }
-@keyframes climb {
-  from {
-    transform: scaleY(0);
-  }
-}
 .intro .eyebrow,
 .summary,
-.cover-bottom,
 dialog[open],
 .entered,
 .changed {
@@ -1133,23 +929,6 @@ dialog[open],
 }
 .summary {
   animation-delay: 0.15s;
-}
-.cover-bottom {
-  animation-delay: 0.3s;
-}
-.photos {
-  animation: zoom 1.8s var(--ease);
-}
-@supports (animation-timeline: view()) {
-  .photos {
-    animation:
-      zoom 1.8s var(--ease),
-      parallax linear both;
-    animation-timeline: auto, scroll(root);
-    animation-range:
-      normal,
-      0 85svh;
-  }
 }
 dialog[open] {
   animation-duration: 0.32s;
@@ -1166,23 +945,7 @@ dialog::backdrop {
     --gutter: 4.5vw;
     --nav: 72px;
   }
-  .photos img {
-    object-position: 48% center;
-  }
-  .photos img:nth-child(2) {
-    object-position: 66% center;
-  }
-  .photos img:last-child {
-    object-position: 72% center;
-  }
-  .cover::after {
-    background:
-      linear-gradient(#07080890, transparent 32%, transparent 65%, #07080885),
-      linear-gradient(90deg, #080a0ca3, #080a0ca3 40%, transparent 74%);
-  }
-  .summary {
-    max-width: 47vw;
-  }
+
   .highlights a {
     gap: 10px;
   }
@@ -1230,9 +993,7 @@ dialog::backdrop {
   .brand::before {
     width: 34px;
   }
-  .cover .wrap {
-    min-height: 640px;
-  }
+
   h1 {
     font-size: 8.6vw;
   }
@@ -1245,26 +1006,6 @@ dialog::backdrop {
   :root {
     --gutter: 5.5vw;
     --nav: 64px;
-  }
-  .cover .wrap {
-    min-height: clamp(675px, 94svh, 810px);
-  }
-  .photos {
-    bottom: 40%;
-  }
-  .photos img,
-  .photos img:nth-child(2) {
-    object-position: 76% center;
-  }
-  .photos img:last-child {
-    object-position: 93% center;
-  }
-  .cover::after {
-    background: linear-gradient(#070808a3, transparent 20%, #0b0c0d20 30%, #0b0c0df0 58%, #0b0c0d 60%);
-  }
-  .intro {
-    padding: clamp(202px, 28svh, 260px) 0 24px;
-    margin-bottom: 0;
   }
   .eyebrow {
     font-size: clamp(9px, 2.55vw, 12px);
@@ -1285,27 +1026,6 @@ dialog::backdrop {
   .cta {
     padding: 16px 20px;
     font-size: 15px;
-  }
-  .intro .cta {
-    margin-top: 22px;
-  }
-  .scroll-link {
-    font-size: 0;
-    gap: 0;
-    padding: 10px;
-  }
-  .cover-bottom {
-    padding: 4px 0 20px;
-  }
-  .rail {
-    width: 64px;
-  }
-  .slides {
-    gap: 10px;
-    font-size: 13px;
-  }
-  .slides > span:last-of-type {
-    margin-right: 6px;
   }
   .highlights strong {
     font-size: clamp(22px, 6vw, 32px);

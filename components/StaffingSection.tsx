@@ -94,6 +94,7 @@ export function StaffingSection() {
             {Array.from({ length: maxManagers }, (_, i) => (
               <svg
                 key={i}
+                style={{ "--order": i } as React.CSSProperties}
                 viewBox="0 0 24 30"
                 className={i < managers ? "selected" : i < required ? "needed" : ""}
               >

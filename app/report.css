@@ -8,13 +8,10 @@
   --color-ink: #f5f5f4;
   --color-quiet: #898c8f;
 }
-[data-theme="dark"] .monthly small {
-  color: #74ddac;
-}
+
 [data-theme="dark"] .segments input:checked + span {
   color: #141414;
 }
-[data-theme="dark"] .column,
 [data-theme="dark"] .dots i:not(.lit) {
   background: #52565a;
 }
@@ -112,7 +109,6 @@ h1 b + b {
 }
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    .entered .column,
     .entered .meter i,
     .entered .share-ring circle + circle {
       animation-timeline: view();
@@ -120,22 +116,6 @@ h1 b + b {
       animation-delay: 0s;
     }
   }
-}
-#speed-section .section-head {
-  min-height: 300px;
-  align-items: center;
-  padding: 42px;
-  border-radius: 22px;
-  overflow: hidden;
-  background:
-    linear-gradient(90deg, #0a0c0f 0%, #0a0c0fd4 37%, transparent 80%),
-    url(/evening.webp) center 40% / cover;
-}
-#speed-section .section-head > div {
-  max-width: 59%;
-}
-#speed-section .lead {
-  color: #e5e5e5;
 }
 .funnel-bars button {
   width: 100%;
@@ -408,9 +388,7 @@ button:disabled {
   .wrap {
     width: min(84%, 1760px);
   }
-  .cover .wrap {
-    min-height: clamp(850px, 80svh, 1140px);
-  }
+
   #links,
   .present,
   .monthly dt,
@@ -471,19 +449,7 @@ button:disabled {
   .scenario-line strong {
     width: 100%;
   }
-  #speed-section .section-head {
-    padding: 145px 21px 24px;
-    background:
-      linear-gradient(transparent, #0a0c0f 58%),
-      url(/evening.webp) 82% top/auto 240px no-repeat,
-      #0a0c0f;
-  }
-  #speed-section .section-head > div {
-    max-width: none;
-  }
-  #speed-section h2 {
-    font-size: 30px;
-  }
+
   .deck-nav,
   .deck-top {
     padding-block: 6px;

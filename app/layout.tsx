@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
 import "./report.css";
+import "./story.css";
 
 const inter = Inter({ variable: "--font-inter", subsets: ["latin", "cyrillic"] });
 
@@ -12,9 +13,9 @@ export const metadata: Metadata = {
     description: "Как перейти от подрядчика к своей команде. Интерактивный расчёт смены и план пилота.",
     type: "website",
     locale: "ru_RU",
-    images: [{ url: "/report.jpg", width: 1200, height: 630, alt: "NovaSkill. Свой отдел продаж" }],
+    images: [{ url: "/report-motion.jpg", width: 1200, height: 630, alt: "NovaSkill. Свой отдел продаж" }],
   },
-  twitter: { card: "summary_large_image", images: ["/report.jpg"] },
+  twitter: { card: "summary_large_image", images: ["/report-motion.jpg"] },
   title: "NovaSkill: переходить ли к своей команде продаж",
   description:
     "Интерактивный отчёт для коммерческого директора: поток заявок, скорость ответа, воронка и расчёт штата.",

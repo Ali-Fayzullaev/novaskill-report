@@ -1,6 +1,5 @@
 const sections = {
   growth: "01  /  Динамика обращений",
-  speed: "02  /  Скорость ответа",
   funnel: "03  /  Воронка продаж",
   staffing: "04  /  Расчёт штата",
   recommendation: "05  /  План перехода",

@@ -85,7 +85,7 @@ export function FunnelSection() {
               <i
                 key={i}
                 className={i < current.value ? "lit" : ""}
-                style={{ transitionDelay: (i % 10) * 25 + "ms" }}
+                style={{ transitionDelay: (i % 10) * 22 + "ms", "--index": i } as React.CSSProperties}
               />
             ))}
           </div>

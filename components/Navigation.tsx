@@ -52,7 +52,14 @@ export function Navigation() {
 
     function update() {
       const distance = document.documentElement.scrollHeight - innerHeight;
-      const current = sections.filter((el) => el.getBoundingClientRect().top <= innerHeight * 0.32).at(-1);
+      const current = sections
+        .filter(
+          (el) =>
+            el.getBoundingClientRect().top <=
+            innerHeight * 0.32 +
+              (el.id === "growth-section" ? parseFloat(getComputedStyle(el).scrollMarginTop) || 0 : 0),
+        )
+        .at(-1);
       setActive(scrollY >= distance - 2 ? sections.at(-1)!.id : (current?.id ?? "top"));
       bar.classList.toggle("scrolled", scrollY > 26);
       bar.style.setProperty("--progress", String(scrollY / Math.max(1, distance)));

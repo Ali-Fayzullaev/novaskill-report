@@ -3,7 +3,8 @@ import { Navigation, Brand } from "@/components/Navigation";
 import { Icon } from "@/components/ui/Icon";
 import { FunnelSection } from "@/components/FunnelSection";
 import { GrowthSection } from "@/components/GrowthSection";
-import { Hero } from "@/components/Hero";
+import { ParticleStage } from "@/components/ParticleStage";
+import { Hero, Highlights } from "@/components/Hero";
 import { RecommendationProvider } from "@/components/RecommendationModal";
 import { RecommendationSection } from "@/components/RecommendationSection";
 import { SpeedSection } from "@/components/SpeedSection";
@@ -15,8 +16,12 @@ export default function Page() {
       <RecommendationProvider>
         <Navigation />
         <main id="top">
-          <Hero />
-          <GrowthSection />
+          <div className="story">
+            <Hero />
+            <GrowthSection />
+            <ParticleStage />
+          </div>
+          <Highlights />
           <SpeedSection />
           <FunnelSection />
           <StaffingSection />
