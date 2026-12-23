@@ -3,6 +3,7 @@
 import { createContext, useContext, useRef } from "react";
 import { hotToWarmPaidTimes, launchTimes, paidShare, staffing } from "@/lib/calc";
 import { CONTRACTOR, PROPOSAL, SPEED } from "@/lib/data";
+import { Icon } from "./ui/Icon";
 import { num } from "@/lib/format";
 
 const OpenContext = createContext<() => void>(() => {});
@@ -25,9 +26,9 @@ export function RecommendationButton() {
       type="button"
       aria-haspopup="dialog"
       onClick={open}
-      className="min-h-12 w-full cursor-pointer rounded-lg bg-accent px-6 font-medium text-white transition-opacity hover:opacity-90 sm:w-fit"
+      className="cta"
     >
-      Показать рекомендацию
+      Показать рекомендацию <Icon name="diagonal"/>
     </button>
   );
 }
@@ -84,19 +85,19 @@ function RecommendationDialog({ dialogRef }: { dialogRef: React.RefObject<HTMLDi
           </button>
         </div>
 
-        <p className="mt-4 rounded-lg bg-accent-soft p-4 font-medium text-accent">
-          Цель: ответ на горячую заявку за {hotResponseMinutes} минут. Сейчас за это время отвечают на{" "}
+        <p className="mt-4 rounded-lg bg-accent-soft p-4 font-medium text-[#a2370d]">
+          Цель пилота — ответить на горячую заявку за {hotResponseMinutes} минут. Сейчас за это время отвечают на{" "}
           {SPEED.within15MinPct}% обращений.
         </p>
 
         <h3 className="mt-6 font-semibold">Почему</h3>
         <ul className="mt-2 flex list-disc flex-col gap-2 pl-5 marker:text-quiet">
           <li>
-            Дело не в числе людей. У подрядчика в смене {num(CONTRACTOR.avgInShift)} менеджера при расчётной норме{" "}
+            В среднем у подрядчика в смене {num(CONTRACTOR.avgInShift)} менеджера при расчётной норме{" "}
             {staffing.inShift}.
           </li>
           <li>
-            Дело в организации. Судя по скорости ответа, вечер не закрыт, а на {SPEED.automationFirstPct}% сообщений
+            На {SPEED.automationFirstPct}% сообщений
             сначала отвечает только автоматика.
           </li>
           <li>
@@ -124,7 +125,7 @@ function RecommendationDialog({ dialogRef }: { dialogRef: React.RefObject<HTMLDi
         </ol>
 
         <p className="mt-6 border-t border-line pt-4 text-sm text-muted">
-          Быстрый ответ должен поднять оплаты, но данные этого пока не доказывают: это и проверит пилот. Стоимость
+          Пилот покажет, помогает ли быстрый ответ увеличить долю оплат. Стоимость
           команды и подрядчика в отчёте не сравнивается, таких данных нет.
         </p>
       </div>

@@ -29,3 +29,19 @@
 ## Приёмка
 
 Проверить в браузере обложку, навигацию, фото, все переключатели, три состояния нагрузки и окно рекомендации. Проверить отсутствие горизонтальной прокрутки и обрезанного текста при 360 px, на планшете и десктопе. Запустить тесты расчётов, линтер и production-сборку.
+
+## Фотоматериалы
+
+Кадры созданы встроенным imagegen и сохранены в WebP. Запросы для воспроизведения серии приведены ниже.
+
+### public/office-1.webp
+
+Use case: photorealistic-natural. A single premium cinematic full bleed editorial photograph, ultra wide 2.2:1 horizontal landscape for a website cover. No text, graphics, logos, watermark, UI, or typography. Moody modern sales office at dusk. Strong composition: entire LEFT 45% is very dark charcoal out-of-focus negative space, all focus on the RIGHT third with face at x=73%, eyes at y=43%. Rich black shadows, cool slate glass reflections, real amber sunset edge light from right, streaks of warm orange bokeh in background, shot on anamorphic lens with subtle film grain and exquisite tactile detail. An intimate close-up side profile portrait of a young adult professional woman with brown hair in a loose messy bun and a few glowing flyaways, wearing a sleek matte black single-ear work headset with slim microphone boom, tiny gold hoop, charcoal shirt. She faces LEFT looking slightly downwards at her screen with a faint engaged smile. A luminous natural face with freckles, beautiful soft light and warm honey rim lighting on her hair. Frame her head and shoulders large on right, cinematic shallow DOF, hints of other people working in deep blur behind her.
+
+### public/office-2.webp
+
+Use case: photorealistic-natural. A single premium cinematic full bleed editorial photograph, ultra wide 2.2:1 horizontal landscape for a website cover. No text, graphics, logos, watermark, UI, or typography. Moody modern sales office at dusk. Strong composition: entire LEFT 45% is very dark charcoal out-of-focus negative space, all focus on the RIGHT third with face at x=73%, eyes at y=43%. Rich black shadows, cool slate glass reflections, real amber sunset edge light from right, streaks of warm orange bokeh in background, shot on anamorphic lens with subtle film grain and exquisite tactile detail. Candid medium shot of a young adult man with short dark curly hair wearing a charcoal sweater and thin glasses, speaking on a smartphone held to his ear facing left in profile by a tall office window overlooking a city, sunset reflecting in glass. Warm light on his face.
+
+### public/office-3.webp
+
+Use case: photorealistic-natural. A single premium cinematic full bleed editorial photograph, ultra wide 2.2:1 horizontal landscape for a website cover. No text, graphics, logos, watermark, UI, or typography. Moody modern sales office at dusk. Strong composition: entire LEFT 45% is very dark charcoal out-of-focus negative space, all focus on the RIGHT third with face at x=73%, eyes at y=43%. Rich black shadows, cool slate glass reflections, real amber sunset edge light from right, streaks of warm orange bokeh in background, shot on anamorphic lens with subtle film grain and exquisite tactile detail. Candid shot of two colleagues in their 30s looking at a laptop computer together in a glass meeting room on the right. Asian woman team lead in offwhite shirt leaning over a seated bearded man in black. They are engaged smiling slightly as they work, looking downward to left, intense golden hour skyline beyond.
