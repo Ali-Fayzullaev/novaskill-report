@@ -1,12 +1,16 @@
 "use client";
 import { useEffect, useRef } from "react";
 
+import { useReport } from "../ReportState";
+
 export function Counter({ value }: { value: string | number }) {
+  const { paused } = useReport();
   const node = useRef<HTMLSpanElement>(null);
   const label = String(value);
   useEffect(() => {
     const el = node.current!;
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const media = matchMedia("(prefers-reduced-motion: reduce)");
+    if (paused || media.matches) return;
     let frame = 0;
     const observer = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting) return;
@@ -27,12 +31,17 @@ export function Counter({ value }: { value: string | number }) {
       frame = requestAnimationFrame(draw);
     });
     observer.observe(el);
-    return () => {
+    function stop() {
       observer.disconnect();
       cancelAnimationFrame(frame);
       el.textContent = label;
+    }
+    media.addEventListener("change", stop);
+    return () => {
+      media.removeEventListener("change", stop);
+      stop();
     };
-  }, [label]);
+  }, [label, paused]);
   return (
     <>
       <span className="sr-only">{label}</span>

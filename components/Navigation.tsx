@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useReport } from "./ReportState";
 import { Presentation } from "./Presentation";
 import { Icon } from "./ui/Icon";
 
@@ -22,20 +23,12 @@ export function Brand() {
 }
 
 export function Navigation() {
-  const [dark, setDark] = useState(false);
-  function theme(next: boolean) {
-    document.documentElement.dataset.theme = next ? "dark" : "light";
-    setDark(next);
-    try {
-      localStorage.setItem("nova-theme", next ? "dark" : "light");
-    } catch {}
-  }
+  const { paused, toggleMotion } = useReport();
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("top");
   const toggle = useRef<HTMLButtonElement>(null);
   const nav = useRef<HTMLElement>(null);
   useEffect(() => {
-    const init = requestAnimationFrame(() => setDark(document.documentElement.dataset.theme === "dark"));
     const bar = nav.current!;
     const sections = links.map(([id]) => document.getElementById(id)!);
     const observer = new IntersectionObserver(
@@ -68,7 +61,6 @@ export function Navigation() {
     window.addEventListener("scroll", update, { passive: true });
     window.addEventListener("resize", update);
     return () => {
-      cancelAnimationFrame(init);
       observer.disconnect();
       window.removeEventListener("scroll", update);
       window.removeEventListener("resize", update);
@@ -113,12 +105,14 @@ export function Navigation() {
         </div>
         <div className="tools">
           <button
-            title={dark ? "Светлая тема" : "Тёмная тема"}
-            aria-label={dark ? "Светлая тема" : "Тёмная тема"}
-            className="theme-button"
-            onClick={() => theme(!dark)}
+            className="motion"
+            title={paused ? "Включить анимацию" : "Приостановить анимацию"}
+            aria-label={paused ? "Включить анимацию" : "Приостановить анимацию"}
+            onClick={toggleMotion}
           >
-            <Icon name={dark ? "sun" : "moon"} />
+            <svg viewBox="0 0 20 20" width="18" height="18" fill="currentColor" aria-hidden>
+              <path d={paused ? "M5 3 17 10 5 17Z" : "M5 4h3v12H5zM12 4h3v12h-3z"} />
+            </svg>
           </button>
           <Presentation />
         </div>

@@ -108,7 +108,7 @@ function RecommendationDialog({ dialogRef }: { dialogRef: React.RefObject<HTMLDi
           </button>
         </div>
 
-        <p className="mt-4 rounded-lg bg-accent-soft p-4 font-medium text-[#a2370d]">
+        <p className="mt-4 rounded-lg bg-accent-soft p-4 font-medium text-[#ffb38c]">
           Цель пилота — ответить на горячую заявку за {hotResponseMinutes} минут. Сейчас за это время отвечают
           на {SPEED.within15MinPct}% обращений.
         </p>

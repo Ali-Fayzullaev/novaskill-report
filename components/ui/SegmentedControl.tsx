@@ -33,7 +33,7 @@ export function SegmentedControl<T extends string>({ legend, options, value, onC
               onChange={() => onChange(option.id)}
               className="peer sr-only"
             />
-            <span className="peer-checked:text-white peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent">
+            <span className="peer-checked:text-[#141414] peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent">
               {option.label}
             </span>
           </label>

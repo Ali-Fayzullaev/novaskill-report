@@ -3,10 +3,20 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { defaults, readScenario, scenarioLink, type Scenario } from "@/lib/scenario";
 
-type Report = { state: Scenario; update: (patch: Partial<Scenario>) => void };
+type Report = {
+  paused: boolean;
+  toggleMotion: () => void;
+  state: Scenario;
+  update: (patch: Partial<Scenario>) => void;
+};
 const ReportContext = createContext<Report | null>(null);
 
 export function ReportProvider({ children }: { children: ReactNode }) {
+  const [paused, setPaused] = useState(false);
+  function toggleMotion() {
+    document.documentElement.toggleAttribute("data-paused", !paused);
+    setPaused(!paused);
+  }
   const [state, setState] = useState(defaults);
   useEffect(() => {
     const restore = () => setState(readScenario(location.search));
@@ -24,7 +34,11 @@ export function ReportProvider({ children }: { children: ReactNode }) {
     history.replaceState(history.state, "", url.href);
     setState(next);
   }
-  return <ReportContext.Provider value={{ state, update }}>{children}</ReportContext.Provider>;
+  return (
+    <ReportContext.Provider value={{ state, update, paused, toggleMotion }}>
+      {children}
+    </ReportContext.Provider>
+  );
 }
 
 export function useReport() {

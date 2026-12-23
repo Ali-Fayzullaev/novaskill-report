@@ -23,15 +23,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html suppressHydrationWarning lang="ru" className={inter.variable}>
-      <head>
-        <script
-          dangerouslySetInnerHTML={{
-            __html:
-              "try{if(localStorage.getItem('nova-theme')==='dark')document.documentElement.dataset.theme='dark'}catch{}",
-          }}
-        />
-      </head>
+    <html lang="ru" className={inter.variable}>
       <body className="font-sans antialiased">
         <a className="skip" href="#growth-section">
           К данным отчёта

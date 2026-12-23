@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { MONTHS } from "@/lib/data";
 import { createCloud } from "@/lib/particles";
 import { useReport } from "./ReportState";
@@ -10,10 +10,10 @@ export function ParticleStage() {
   const {
     state: { month },
     update,
+    paused,
   } = useReport();
   const canvas = useRef<HTMLCanvasElement>(null);
   const box = useRef<HTMLDivElement>(null);
-  const [paused, setPaused] = useState(false);
   const active = useRef(2);
   const introduced = useRef(false);
   const refresh = useRef<() => void>(() => {});
@@ -143,16 +143,6 @@ export function ParticleStage() {
           <canvas ref={canvas} aria-hidden />
           <MonthlyBars selected={month} onChange={(month) => update({ month })} />
         </div>
-        <button
-          className="motion"
-          type="button"
-          aria-label={paused ? "Включить анимацию" : "Приостановить анимацию"}
-          onClick={() => setPaused(!paused)}
-        >
-          <svg viewBox="0 0 20 20" width="18" height="18" fill="currentColor" aria-hidden>
-            <path d={paused ? "M5 3 17 10 5 17Z" : "M5 4h3v12H5zM12 4h3v12h-3z"} />
-          </svg>
-        </button>
       </div>
     </div>
   );

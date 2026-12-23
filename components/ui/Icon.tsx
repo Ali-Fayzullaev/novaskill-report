@@ -2,7 +2,6 @@ const paths = {
   play: "M6 4v16l14-8z",
   download: "M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5",
   link: "M9 14l6-6m-6 1 4-4a4.5 4.5 0 0 1 6 7l-3 3m-1 0-4 4a4.5 4.5 0 0 1-6-7l3-3",
-  sun: "M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 1v2m0 18v2M1 12h2m18 0h2M4 4l2 2m12 12 2 2M20 4l-2 2M6 18l-2 2",
   arrow: "M4 12h16m-7-7 7 7-7 7",
   diagonal: "M5 19 19 5M5 5h14v14",
   menu: "M2 8h20M2 16h20",

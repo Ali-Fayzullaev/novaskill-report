@@ -1,23 +1,3 @@
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --color-page: #101112;
-  --color-card: #1d1f21;
-  --color-muted: #b9bdbf;
-  --color-line: #37393c;
-  --color-track: #393c40;
-  --color-ink: #f5f5f4;
-  --color-quiet: #898c8f;
-}
-
-[data-theme="dark"] .segments input:checked + span {
-  color: #141414;
-}
-[data-theme="dark"] .dots i:not(.lit) {
-  background: #52565a;
-}
-[data-theme="dark"] .funnel-bars li:not(:last-child) i {
-  background: #ccd0d2;
-}
 .skip {
   position: fixed;
   top: -100px;
@@ -42,7 +22,7 @@
   align-items: center;
   gap: 12px;
 }
-.theme-button,
+.motion,
 .stepper button {
   display: grid;
   place-items: center;
@@ -52,7 +32,7 @@
   flex: none;
   transition: background 0.2s;
 }
-.theme-button:hover {
+.motion:hover {
   background: #ffffff26;
 }
 .present,
@@ -109,8 +89,7 @@ h1 b + b {
 }
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    .entered .meter i,
-    .entered .share-ring circle + circle {
+    .entered .meter i {
       animation-timeline: view();
       animation-range: entry 0% entry 100%;
       animation-delay: 0s;
@@ -126,9 +105,6 @@ h1 b + b {
   margin-top: 14px;
 }
 .funnel-bars button:is(:hover, [aria-pressed="true"]) strong {
-  color: #b43405;
-}
-[data-theme="dark"] .funnel-bars button:is(:hover, [aria-pressed="true"]) strong {
   color: #ff936d;
 }
 .funnel-bars li button[aria-pressed="true"] + .meter i {
@@ -146,16 +122,6 @@ h1 b + b {
 }
 .stage-hint {
   margin-bottom: 14px;
-}
-.dots i {
-  transition:
-    scale 0.4s,
-    background 0.35s,
-    translate 0.4s;
-  translate: 0 2px;
-}
-.dots .lit {
-  translate: 0 -1px;
 }
 .paid small {
   margin-top: 12px;
@@ -193,21 +159,6 @@ button:disabled {
   font-size: 26px;
   min-width: 2ch;
   text-align: center;
-}
-.people {
-  display: grid;
-  grid-template-columns: repeat(12, 1fr);
-  gap: 9px 2%;
-  margin: 26px 0 14px;
-}
-.people svg {
-  width: 100%;
-  max-height: 38px;
-}
-.people .needed {
-  fill: transparent;
-  stroke: #d15a2c;
-  stroke-width: 1.4;
 }
 .reserve-row {
   margin-top: 20px;
