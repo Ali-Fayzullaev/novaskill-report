@@ -1,5 +1,6 @@
 "use client";
 
+import { ParticleFigure } from "./ParticleFigure";
 import Image from "next/image";
 import { useState } from "react";
 import { Icon } from "./ui/Icon";
@@ -37,10 +38,11 @@ export function EveningScene() {
         <p className="eyebrow">02 / Скорость ответа</p>
         <h2 id="speed">Первый ответ через</h2>
         <p className="duration">
-          {hours}
+          <b>{hours}</b>
           <span> ч </span>
-          {minutes}
+          <b>{minutes}</b>
           <span> мин</span>
+          <ParticleFigure scene="time" />
         </p>
         <p>Это медиана. Половина клиентов ждёт первого касания столько же или дольше.</p>
         <div className="ticks" aria-hidden>

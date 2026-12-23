@@ -1,5 +1,6 @@
 "use client";
 
+import { ParticleFigure } from "./ParticleFigure";
 import { useReport } from "./ReportState";
 import { SegmentedControl } from "./ui/SegmentedControl";
 import { ScenarioActions } from "./ScenarioActions";
@@ -91,10 +92,10 @@ export function StaffingSection() {
             </button>
           </div>
           <div className="people" aria-hidden>
+            <ParticleFigure scene="team" value={managers} required={required} />
             {Array.from({ length: maxManagers }, (_, i) => (
               <svg
                 key={i}
-                style={{ "--order": i } as React.CSSProperties}
                 viewBox="0 0 24 30"
                 className={i < managers ? "selected" : i < required ? "needed" : ""}
               >

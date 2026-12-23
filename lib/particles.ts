@@ -97,18 +97,7 @@ export function createCloud(canvas: HTMLCanvasElement, compact: boolean) {
       size: 0.7 + rand() ** 5 * 3,
     });
   }
-  // Rasterise each falloff once. Creating a shader per spark during the
-  // first scroll can stall the compositor even when JavaScript is idle.
-  const glow = document.createElement("canvas");
-  glow.width = glow.height = 128;
-  const glowCtx = glow.getContext("2d")!;
-  const halo = glowCtx.createRadialGradient(64, 64, 0, 64, 64, 64);
-  halo.addColorStop(0, "#fff4ba");
-  halo.addColorStop(0.045, "#ff9e4d");
-  halo.addColorStop(0.18, "#ff5e104f");
-  halo.addColorStop(1, "#ff3b0000");
-  glowCtx.fillStyle = halo;
-  glowCtx.fillRect(0, 0, 128, 128);
+  const glow = createGlow();
   return (progress: number, rx: number, ry: number, active: number) => {
     const scale = canvas.width / 1000;
     ctx.setTransform(scale, 0, 0, scale, 0, 0);
@@ -173,4 +162,20 @@ export function createCloud(canvas: HTMLCanvasElement, compact: boolean) {
     }
     ctx.globalCompositeOperation = "source-over";
   };
+}
+
+export function createGlow() {
+  // Rasterise each falloff once. Creating a shader per spark during the
+  // first scroll can stall the compositor even when JavaScript is idle.
+  const glow = document.createElement("canvas");
+  glow.width = glow.height = 128;
+  const glowCtx = glow.getContext("2d")!;
+  const halo = glowCtx.createRadialGradient(64, 64, 0, 64, 64, 64);
+  halo.addColorStop(0, "#fff4ba");
+  halo.addColorStop(0.045, "#ff9e4d");
+  halo.addColorStop(0.18, "#ff5e104f");
+  halo.addColorStop(1, "#ff3b0000");
+  glowCtx.fillStyle = halo;
+  glowCtx.fillRect(0, 0, 128, 128);
+  return glow;
 }

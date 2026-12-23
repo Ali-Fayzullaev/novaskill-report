@@ -1,5 +1,6 @@
 "use client";
 
+import { ParticleFigure } from "./ParticleFigure";
 import { useState, useEffect } from "react";
 import { useReport } from "./ReportState";
 import { FunnelBars } from "@/components/charts/FunnelBars";
@@ -28,16 +29,18 @@ export function FunnelSection() {
   const {
     state: { funnel: funnelId, stage },
     update,
+    paused,
+    toggleMotion,
   } = useReport();
   const [playing, setPlaying] = useState(false);
   useEffect(() => {
-    if (!playing) return;
+    if (!playing || paused) return;
     const timer = setTimeout(() => {
       if (stage < 3) update({ stage: stage + 1 });
       if (stage >= 2) setPlaying(false);
     }, 1500);
     return () => clearTimeout(timer);
-  }, [playing, stage, update]);
+  }, [playing, stage, update, paused]);
   const stages = FUNNELS[funnelId].stages;
   const current = stages[stage];
   const previous = stages[stage - 1];
@@ -72,21 +75,28 @@ export function FunnelSection() {
           <button
             className="text-link mt-5"
             onClick={() => {
+              if (paused) {
+                toggleMotion();
+                if (playing) return;
+              }
               if (!playing) update({ stage: 0 });
               setPlaying(!playing);
             }}
           >
-            {playing ? "Остановить показ" : "Показать путь 100 клиентов →"}
+            {paused
+              ? playing
+                ? "Продолжить показ с анимацией"
+                : "Включить анимацию и показать путь"
+              : playing
+                ? "Остановить показ"
+                : "Показать путь 100 клиентов →"}
           </button>
         </div>
         <div className="paid" aria-live="polite">
           <div aria-hidden className="dots">
+            <ParticleFigure scene="contacts" value={current.value} />
             {Array.from({ length: 100 }, (_, i) => (
-              <i
-                key={i}
-                className={i < current.value ? "lit" : ""}
-                style={{ transitionDelay: (i % 10) * 22 + "ms", "--index": i } as React.CSSProperties}
-              />
+              <i key={i} className={i < current.value ? "lit" : ""} />
             ))}
           </div>
           <div>

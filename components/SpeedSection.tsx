@@ -1,3 +1,4 @@
+import { ParticleFigure } from "./ParticleFigure";
 import { Counter } from "./ui/Counter";
 import { EveningScene } from "./EveningScene";
 import { CONTRACTOR, EVENING, SPEED } from "@/lib/data";
@@ -17,19 +18,17 @@ export function SpeedSection() {
         <div className="speed-grid reveal">
           <div className="evening">
             <div className="share-ring">
+              <ParticleFigure scene="ring" />
               <svg viewBox="0 0 120 120" aria-hidden>
                 <circle cx="60" cy="60" r="55" />
                 <circle cx="60" cy="60" r="55" pathLength="100" strokeDasharray={EVENING.sharePct + " 100"} />
               </svg>
-              <strong>
-                <Counter value={EVENING.sharePct + "%"} />
-              </strong>
             </div>
             <div>
               <h3>
                 {EVENING.from}–{EVENING.to}
               </h3>
-              <p>Вечерний пик</p>
+              <p>Вечерний пик контактов</p>
               <p>На остальное время суток приходится {100 - EVENING.sharePct}% контактов.</p>
             </div>
           </div>
