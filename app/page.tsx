@@ -24,7 +24,9 @@ export default function Page() {
         <div className="wrap">
           <Brand />
           <p>Июнь — август 2026 · Учебный отчёт по условным данным CRM, телефонии и платформы курсов.</p>
-          <a href="#top" className="circle" aria-label="Наверх"><Icon name="arrow" className="-rotate-90"/></a>
+          <a href="#top" className="circle" aria-label="Наверх">
+            <Icon name="arrow" className="-rotate-90" />
+          </a>
         </div>
       </footer>
     </RecommendationProvider>

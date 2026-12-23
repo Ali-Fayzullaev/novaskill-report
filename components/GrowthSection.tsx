@@ -26,48 +26,57 @@ export function GrowthSection() {
     <Section
       id="growth"
       title="Поток почти удвоился за лето"
-      lead={`С июня по август тёплых контактов стало больше в ${num(contactsGrowthTimes)} раза, горячих заявок в ${num(hotGrowthTimes)} раза.`}
+      lead={`С июня по август тёплых контактов стало в ${num(contactsGrowthTimes)} раза больше, а число горячих заявок выросло в ${num(hotGrowthTimes)} раза.`}
+      control={<SegmentedControl legend="Месяц" options={MONTHS} value={monthId} onChange={setMonthId} />}
     >
-      <SegmentedControl legend="Месяц" options={MONTHS} value={monthId} onChange={setMonthId} />
-
-      <dl aria-live="polite" className="grid gap-4 sm:grid-cols-3">
-        <Kpi label="Тёплых контактов в день" value={num(kpi.contactsPerDay)} note={growth(kpi.contactsGrowthPct)} />
-        <Kpi label="Горячих заявок в день" value={num(kpi.hotPerDay)} note={growth(kpi.hotGrowthPct)} />
-        <Kpi label="Контактов на одну горячую заявку" value={num(kpi.contactsPerHot)} note="чем меньше, тем теплее поток" />
-      </dl>
-
-      <div className="grid gap-4 sm:grid-cols-2">
-        <Card>
-          <h3 className="font-medium">Тёплые контакты в день</h3>
-          <MonthlyBars metric="contactsPerDay" selected={monthId} label="Тёплые контакты в день по месяцам" />
-        </Card>
-        <Card>
-          <h3 className="font-medium">Горячие заявки в день</h3>
-          <MonthlyBars metric="hotPerDay" selected={monthId} label="Горячие заявки в день по месяцам" />
-        </Card>
-      </div>
-
-      <Card>
-        <h3 className="font-medium">В дни запуска нагрузка кратно выше, пик обычно длится {LAUNCH.peakDays} дня</h3>
-        <dl className="mt-4 grid gap-4 sm:grid-cols-3">
-          {LAUNCH_FACTS.map((fact) => (
-            <div key={fact.label} className="flex items-baseline gap-3 sm:flex-col-reverse sm:gap-1">
-              <dt className="order-2 text-sm text-muted sm:order-none">{fact.label}</dt>
-              <dd className="w-14 shrink-0 text-2xl font-semibold tracking-tight">{fact.value}</dd>
-            </div>
-          ))}
+      <Card className="growth-panel">
+        <dl className="monthly" aria-live="polite">
+          <Kpi
+            label="Тёплых контактов в день"
+            value={num(kpi.contactsPerDay)}
+            note={growth(kpi.contactsGrowthPct)}
+          />
+          <Kpi label="Горячих заявок в день" value={num(kpi.hotPerDay)} note={growth(kpi.hotGrowthPct)} />
+          <Kpi label="Контактов на горячую заявку" value={num(kpi.contactsPerHot)} />
         </dl>
+        <MonthlyBars
+          metric="contactsPerDay"
+          selected={monthId}
+          onChange={setMonthId}
+          label="Тёплые контакты в день"
+        />
+        <MonthlyBars
+          metric="hotPerDay"
+          selected={monthId}
+          onChange={setMonthId}
+          label="Горячие заявки в день"
+        />
       </Card>
+      <div className="launch reveal">
+        <h3>
+          В дни запуска <small>Пик длится около {LAUNCH.peakDays} дней</small>
+        </h3>
+        {LAUNCH_FACTS.map((fact) => (
+          <p key={fact.label}>
+            <strong>{fact.value}</strong>
+            {fact.label}
+          </p>
+        ))}
+      </div>
     </Section>
   );
 }
 
-function Kpi({ label, value, note }: { label: string; value: string; note: string }) {
+function Kpi({ label, value, note }: { label: string; value: string; note?: string }) {
   return (
-    <Card className="flex flex-col">
-      <dt className="text-sm text-muted">{label}</dt>
-      <dd className="mt-1 text-4xl font-semibold tracking-tight sm:text-5xl">{value}</dd>
-      <dd className="mt-2 text-sm text-muted">{note}</dd>
-    </Card>
+    <div>
+      <dt>{label}</dt>
+      <dd>
+        <strong className="changed" key={value}>
+          {value}
+        </strong>{" "}
+        {note && <small>{note}</small>}
+      </dd>
+    </div>
   );
 }

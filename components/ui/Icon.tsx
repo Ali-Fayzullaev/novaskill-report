@@ -8,6 +8,21 @@ const paths = {
   chart: "M3 20v-6m6 6V9m6 11v-8m6 8V4",
   team: "M9 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9ZM1 21a8 7 0 0 1 16 0M16 3a4.5 4.5 0 0 1 0 9m2 2q5 2 5 7",
 };
-export function Icon({name,className=""}:{name:keyof typeof paths;className?:string}){
- return <svg aria-hidden="true" className={className} width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d={paths[name]}/></svg>
+export function Icon({ name, className = "" }: { name: keyof typeof paths; className?: string }) {
+  return (
+    <svg
+      aria-hidden="true"
+      className={className}
+      width="22"
+      height="22"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.7"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d={paths[name]} />
+    </svg>
+  );
 }

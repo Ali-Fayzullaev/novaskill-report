@@ -1,39 +1,40 @@
-import { RecommendationButton } from "@/components/RecommendationModal";
-import { Section } from "@/components/ui/Section";
-import { staffing } from "@/lib/calc";
-import { CONTRACTOR, PROPOSAL } from "@/lib/data";
+import { RecommendationButton } from "./RecommendationModal";
+import { Section } from "./ui/Section";
+import { staffing, launchTimes } from "@/lib/calc";
+import { PROPOSAL } from "@/lib/data";
 import { num } from "@/lib/format";
 
-const POINTS = [
-  {
-    title: "Людей достаточно",
-    text: `${num(CONTRACTOR.avgInShift)} менеджера в смене у подрядчика при норме ${staffing.inShift}. Значит, дело не в размере команды.`,
-  },
-  {
-    title: "Не хватает скорости",
-    text: `Нужна вечерняя смена с ${PROPOSAL.eveningShift.from} до ${PROPOSAL.eveningShift.to} и ответ человека на горячую заявку за ${PROPOSAL.hotResponseMinutes} минут.`,
-  },
-  {
-    title: "Переход идёт поэтапно",
-    text: "Свои менеджеры начинают с горячих заявок, подрядчик остаётся на пики. Через 1–2 месяца сравниваем метрики.",
-  },
+const points = [
+  [
+    "Запустить вечернюю смену",
+    `С ${PROPOSAL.eveningShift.from} до ${PROPOSAL.eveningShift.to} свои менеджеры берут горячие заявки. Цель — первый ответ человека за ${PROPOSAL.hotResponseMinutes} минут.`,
+  ],
+  [
+    "Сохранить помощь подрядчика",
+    `На старте подрядчик ведёт тёплые контакты и помогает в дни запуска, когда поток в ${num(launchTimes)} раза выше среднего за август.`,
+  ],
+  [
+    "Сравнить результаты",
+    "Через 1–2 месяца сравните время ответа и полные оплаты за 14 дней на схожих заявках. Если оба показателя улучшатся, передавайте остальной поток.",
+  ],
 ];
 
 export function RecommendationSection() {
   return (
     <Section
       id="recommendation"
-      title="Проблема в организации, а не в числе людей"
-      lead={`Поэтому нужна своя команда ${staffing.baseStaff}–${staffing.reserveMax} человек, а не расширение подрядчика.`}
+      title="Начните с вечернего пилота"
+      lead={`Для всего потока при графике 5/2 нужно ${staffing.baseStaff} человек, с резервом — ${staffing.reserveMin}–${staffing.reserveMax}. Сначала проверьте, как скорость ответа влияет на оплаты.`}
     >
-      <ul className="grid gap-6 border-t border-line pt-6 sm:grid-cols-3">
-        {POINTS.map((point) => (
-          <li key={point.title}>
-            <h3 className="font-semibold">{point.title}</h3>
-            <p className="mt-1 text-muted">{point.text}</p>
+      <ol className="steps reveal">
+        {points.map(([title, text], i) => (
+          <li key={title}>
+            <span>0{i + 1}</span>
+            <h3>{title}</h3>
+            <p>{text}</p>
           </li>
         ))}
-      </ul>
+      </ol>
       <RecommendationButton />
     </Section>
   );

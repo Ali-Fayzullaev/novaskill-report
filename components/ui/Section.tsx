@@ -1,20 +1,32 @@
+const sections = {
+  growth: "01  /  Динамика обращений",
+  speed: "02  /  Скорость ответа",
+  funnel: "03  /  Воронка продаж",
+  staffing: "04  /  Расчёт штата",
+  recommendation: "05  /  План перехода",
+};
 type Props = {
-  id: string;
+  id: keyof typeof sections;
   title: string;
   lead: React.ReactNode;
   children: React.ReactNode;
+  control?: React.ReactNode;
 };
 
-export function Section({ id, title, lead, children }: Props) {
+export function Section({ id, title, lead, children, control }: Props) {
   return (
-    <section id={`${id}-section`} aria-labelledby={id} className="dashboard-section flex flex-col gap-6">
-      <header className="max-w-[44rem]">
-        <h2 id={id} className="text-2xl font-semibold tracking-tight text-balance sm:text-3xl">
-          {title}
-        </h2>
-        <p className="mt-2 text-muted text-pretty">{lead}</p>
-      </header>
-      {children}
+    <section id={id + "-section"} aria-labelledby={id} className="chapter">
+      <div className="wrap">
+        <header className="section-head reveal">
+          <div>
+            <p className="eyebrow">{sections[id]}</p>
+            <h2 id={id}>{title}</h2>
+            <p className="lead">{lead}</p>
+          </div>
+          {control}
+        </header>
+        {children}
+      </div>
     </section>
   );
 }

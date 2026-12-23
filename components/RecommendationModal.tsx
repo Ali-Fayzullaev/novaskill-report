@@ -22,13 +22,8 @@ export function RecommendationProvider({ children }: { children: React.ReactNode
 export function RecommendationButton() {
   const open = useContext(OpenContext);
   return (
-    <button
-      type="button"
-      aria-haspopup="dialog"
-      onClick={open}
-      className="cta"
-    >
-      Показать рекомендацию <Icon name="diagonal"/>
+    <button type="button" aria-haspopup="dialog" onClick={open} className="cta">
+      Показать рекомендацию <Icon name="diagonal" />
     </button>
   );
 }
@@ -70,8 +65,11 @@ function RecommendationDialog({ dialogRef }: { dialogRef: React.RefObject<HTMLDi
     >
       <div className="p-5 sm:p-8">
         <div className="flex items-start justify-between gap-4">
-          <h2 id="recommendation-title" className="text-xl font-semibold tracking-tight text-balance sm:text-2xl">
-            Своя команда {staffing.baseStaff}–{staffing.reserveMax} человек с усиленной вечерней сменой
+          <h2
+            id="recommendation-title"
+            className="text-xl font-semibold tracking-tight text-balance sm:text-2xl"
+          >
+            Начните с вечерней смены
           </h2>
           <button
             type="button"
@@ -79,30 +77,38 @@ function RecommendationDialog({ dialogRef }: { dialogRef: React.RefObject<HTMLDi
             onClick={close}
             className="-mt-2 -mr-2 flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-lg text-muted hover:bg-track hover:text-ink"
           >
-            <svg aria-hidden viewBox="0 0 20 20" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.75">
+            <svg
+              aria-hidden
+              viewBox="0 0 20 20"
+              className="size-5"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.75"
+            >
               <path d="M4 4l12 12M16 4L4 16" strokeLinecap="round" />
             </svg>
           </button>
         </div>
 
         <p className="mt-4 rounded-lg bg-accent-soft p-4 font-medium text-[#a2370d]">
-          Цель пилота — ответить на горячую заявку за {hotResponseMinutes} минут. Сейчас за это время отвечают на{" "}
-          {SPEED.within15MinPct}% обращений.
+          Цель пилота — ответить на горячую заявку за {hotResponseMinutes} минут. Сейчас за это время отвечают
+          на {SPEED.within15MinPct}% обращений.
         </p>
 
+        <p className="mt-4">
+          Для всего потока нужно {staffing.baseStaff} менеджеров при графике 5/2 или {staffing.reserveMin}–
+          {staffing.reserveMax} с резервом.
+        </p>
         <h3 className="mt-6 font-semibold">Почему</h3>
         <ul className="mt-2 flex list-disc flex-col gap-2 pl-5 marker:text-quiet">
           <li>
-            В среднем у подрядчика в смене {num(CONTRACTOR.avgInShift)} менеджера при расчётной норме{" "}
-            {staffing.inShift}.
+            В смене у подрядчика в среднем {num(CONTRACTOR.avgInShift)} менеджера. Для обычного дня по расчёту
+            хватает {staffing.inShift}.
           </li>
+          <li>На {SPEED.automationFirstPct}% сообщений сначала отвечает только автоматика.</li>
           <li>
-            На {SPEED.automationFirstPct}% сообщений
-            сначала отвечает только автоматика.
-          </li>
-          <li>
-            Горячие заявки полностью оплачивают в {num(hotToWarmPaidTimes, 0)} раз чаще: {paidShare("hot")}% против{" "}
-            {paidShare("warm")}%. Поэтому скорость важнее всего на них.
+            Горячие заявки полностью оплачивают в {num(hotToWarmPaidTimes, 0)} раз чаще: {paidShare("hot")}%
+            против {paidShare("warm")}%.
           </li>
         </ul>
 
@@ -125,8 +131,8 @@ function RecommendationDialog({ dialogRef }: { dialogRef: React.RefObject<HTMLDi
         </ol>
 
         <p className="mt-6 border-t border-line pt-4 text-sm text-muted">
-          Пилот покажет, помогает ли быстрый ответ увеличить долю оплат. Стоимость
-          команды и подрядчика в отчёте не сравнивается, таких данных нет.
+          Пилот покажет, помогает ли быстрый ответ увеличить долю оплат. Стоимость команды и подрядчика в
+          отчёте не сравнивается, таких данных нет.
         </p>
       </div>
     </dialog>

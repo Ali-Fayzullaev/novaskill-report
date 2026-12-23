@@ -37,7 +37,11 @@ export type FunnelId = "warm" | "hot";
 
 export type FunnelStage = { label: string; value: number };
 
-const STAGE_LABELS = ["Начали диалог", "Оформили заказ или внесли деньги", "Полностью оплатили за 14 дней"] as const;
+const STAGE_LABELS = [
+  "Начали диалог",
+  "Оформили заказ или внесли деньги",
+  "Полностью оплатили за 14 дней",
+] as const;
 
 const stages = (start: string, values: readonly [number, number, number]): FunnelStage[] => [
   { label: start, value: 100 },
@@ -60,7 +64,14 @@ export const STAFFING = {
   reserveMaxPct: 20,
 } as const;
 
-export const CONTRACTOR = { managers: 12, avgInShift: 9.2 } as const;
+export const CONTRACTOR = {
+  managers: 12,
+  avgInShift: 9.2,
+  calls: 96,
+  messages: 118,
+  phoneMinutes: 128,
+  activityHours: 6.2,
+} as const;
 
 /** Параметры предложения, а не наблюдаемые данные. */
 export const PROPOSAL = {

@@ -29,14 +29,33 @@ export function FunnelSection() {
     <Section
       id="funnel"
       title={`Горячие заявки оплачивают в ${num(hotToWarmPaidTimes, 0)} раз чаще`}
-      lead={`${paidShare("hot")} полных оплат из 100 против ${paidShare("warm")}. Поэтому скорость ответа важнее всего на них.`}
+      lead={`${paidShare("hot")} полных оплат из 100 против ${paidShare("warm")} у тёплых контактов. Горячие заявки стоит взять в пилот первыми.`}
+      control={
+        <SegmentedControl legend="Воронка" options={OPTIONS} value={funnelId} onChange={setFunnelId} />
+      }
     >
-      <SegmentedControl legend="Воронка" options={OPTIONS} value={funnelId} onChange={setFunnelId} />
-      <Card>
-        <FunnelBars stages={FUNNELS[funnelId].stages} label={`Воронка: ${FUNNELS[funnelId].label.toLowerCase()}`} />
-        <p aria-live="polite" className="mt-4 border-t border-line pt-4">
-          {SUMMARY[funnelId]}
-        </p>
+      <Card className="funnel-panel">
+        <FunnelBars
+          stages={FUNNELS[funnelId].stages}
+          label={`Воронка: ${FUNNELS[funnelId].label.toLowerCase()}`}
+        />
+        <div className="paid" aria-live="polite">
+          <div aria-hidden className="dots">
+            {Array.from({ length: 100 }, (_, i) => (
+              <i
+                key={i}
+                className={i < paidShare(funnelId) ? "lit" : ""}
+                style={{ transitionDelay: i * 6 + "ms" }}
+              />
+            ))}
+          </div>
+          <div>
+            <strong className="changed" key={funnelId}>
+              {paidShare(funnelId)}%
+            </strong>
+            <p>{SUMMARY[funnelId]}</p>
+          </div>
+        </div>
       </Card>
     </Section>
   );

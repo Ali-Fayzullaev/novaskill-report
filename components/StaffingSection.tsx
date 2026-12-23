@@ -28,10 +28,26 @@ const STATUS_TEXT: Record<LoadStatus, string> = {
 };
 
 const FORMULAS = [
-  { label: "В смене", formula: `${workHoursPerDay} ч / ${usefulHoursPerShift} ч = ${num(staffing.inShiftExact, 2)}`, result: `${staffing.inShift}` },
-  { label: "Смен в неделю", formula: `${workHoursPerDay} ч × ${daysPerWeek} дней / ${usefulHoursPerShift} ч`, result: `${staffing.shiftsPerWeek}` },
-  { label: `Минимум, ${maxShiftsPerWeek} смен на человека`, formula: `${staffing.shiftsPerWeek} / ${maxShiftsPerWeek}`, result: `${staffing.minStaff}` },
-  { label: "Базовый штат, график 5/2", formula: `${staffing.shiftsPerWeek} / ${baseShiftsPerWeek} = ${num(staffing.baseStaffExact)}`, result: `${staffing.baseStaff}` },
+  {
+    label: "В смене",
+    formula: `${workHoursPerDay} ч / ${usefulHoursPerShift} ч = ${num(staffing.inShiftExact, 2)}`,
+    result: `${staffing.inShift}`,
+  },
+  {
+    label: "Смен в неделю по объёму работы",
+    formula: `${workHoursPerDay} ч × ${daysPerWeek} дней / ${usefulHoursPerShift} ч`,
+    result: `${staffing.shiftsPerWeek}`,
+  },
+  {
+    label: `Минимум по часам, ${maxShiftsPerWeek} смен на человека`,
+    formula: `${staffing.shiftsPerWeek} / ${maxShiftsPerWeek}`,
+    result: `${staffing.minStaff}`,
+  },
+  {
+    label: "Базовый штат, график 5/2",
+    formula: `${staffing.shiftsPerWeek} / ${baseShiftsPerWeek} = ${num(staffing.baseStaffExact)}`,
+    result: `${staffing.baseStaff}`,
+  },
   {
     label: `С резервом ${STAFFING.reserveMinPct}–${STAFFING.reserveMaxPct}% на отпуска, болезни и пики`,
     formula: `${num(staffing.baseStaffExact)} × 1,${STAFFING.reserveMinPct}–1,${STAFFING.reserveMaxPct} = ${num(staffing.reserveMinExact, 2)}–${num(staffing.reserveMaxExact, 2)}`,
@@ -41,8 +57,16 @@ const FORMULAS = [
 
 const COMPARISON = [
   { label: "Менеджеров в смене", own: `${staffing.inShift}`, contractor: num(CONTRACTOR.avgInShift) },
-  { label: "Нагрузка на человека", own: `${fixed(loadPerManager(staffing.inShift))} ч`, contractor: `${fixed(contractorLoad)} ч` },
-  { label: "Человек в штате", own: `${staffing.baseStaff}, с резервом ${staffing.reserveMin}–${staffing.reserveMax}`, contractor: `${CONTRACTOR.managers}` },
+  {
+    label: "Нагрузка на человека",
+    own: `${fixed(loadPerManager(staffing.inShift))} ч`,
+    contractor: `${fixed(contractorLoad)} ч`,
+  },
+  {
+    label: "Человек в штате",
+    own: `${staffing.baseStaff}, с резервом ${staffing.reserveMin}–${staffing.reserveMax}`,
+    contractor: `${CONTRACTOR.managers}`,
+  },
 ];
 
 export function StaffingSection() {
@@ -55,15 +79,23 @@ export function StaffingSection() {
   return (
     <Section
       id="staffing"
-      title={`Хватит ${staffing.inShift} менеджеров в смене, у подрядчика уже ${num(CONTRACTOR.avgInShift)}`}
-      lead={`Поток требует ${workHoursPerDay} полезных часов в день, один менеджер даёт ${usefulHoursPerShift} за смену. Подвигайте слайдер, чтобы проверить другой состав.`}
+      title={`${staffing.inShift} менеджеров в смене`}
+      lead={`В обычный день нужно ${workHoursPerDay} часов работы. Один менеджер даёт ${usefulHoursPerShift} полезных часов за смену. Измените состав смены, чтобы проверить нагрузку.`}
     >
       <div className="grid gap-4 lg:grid-cols-2">
-        <Card>
+        <Card className="simulator">
           <label htmlFor="managers" className="flex items-baseline justify-between gap-4">
             <span className="font-medium">Менеджеров в смене</span>
             <span className="text-3xl font-semibold tracking-tight">{managers}</span>
           </label>
+          <div className="people" aria-hidden>
+            {Array.from({ length: SLIDER.max }, (_, i) => (
+              <svg key={i} viewBox="0 0 24 30" className={i < managers ? "selected" : ""}>
+                <circle cx="12" cy="7" r="6" />
+                <path d="M2 28v-4a10 10 0 0 1 20 0v4z" />
+              </svg>
+            ))}
+          </div>
           <input
             id="managers"
             type="range"
@@ -78,7 +110,10 @@ export function StaffingSection() {
           />
           <div aria-hidden className="flex justify-between text-sm text-muted tabular-nums">
             {VALUES.map((v) => (
-              <span key={v} className={`w-8 text-center ${v === managers ? "font-semibold text-accent" : ""}`}>
+              <span
+                key={v}
+                className={`w-8 text-center ${v === managers ? "font-semibold text-accent" : ""}`}
+              >
                 {v}
               </span>
             ))}
@@ -87,24 +122,27 @@ export function StaffingSection() {
           <div aria-live="polite" className="mt-6 border-t border-line pt-6">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <p>
-                <span className="text-4xl font-semibold tracking-tight sm:text-5xl">{fixed(load)} ч</span>{" "}
+                <span key={load} className="changed text-4xl font-semibold tracking-tight sm:text-5xl">
+                  {fixed(load)} ч
+                </span>{" "}
                 <span className="text-muted">на человека</span>
               </p>
               <StatusBadge status={status} />
             </div>
             <p className="mt-2 text-sm text-muted tabular-nums">
-              {workHoursPerDay} ч / {managers} = {fixed(load)} ч при {usefulHoursPerShift} полезных часах за смену
+              {workHoursPerDay} ч / {managers} = {fixed(load)} ч при {usefulHoursPerShift} полезных часах за
+              смену
             </p>
             <p className="mt-4">{STATUS_TEXT[status]}</p>
           </div>
           <p className="mt-4 text-sm text-muted">
-            Дефицит: больше {BALANCE_MAX_HOURS} ч. Баланс: {BALANCE_MIN_HOURS}–{BALANCE_MAX_HOURS} ч. Резерв: меньше{" "}
-            {BALANCE_MIN_HOURS} ч.
+            Дефицит: больше {BALANCE_MAX_HOURS} ч. Баланс: {BALANCE_MIN_HOURS}–{BALANCE_MAX_HOURS} ч. Резерв:
+            меньше {BALANCE_MIN_HOURS} ч.
           </p>
         </Card>
 
         <Card>
-          <h3 className="font-medium">Как получился штат</h3>
+          <h3 className="font-medium">Штат для базовой смены</h3>
           <dl className="mt-2 divide-y divide-line">
             {FORMULAS.map((row) => (
               <div key={row.label} className="grid grid-cols-[1fr_auto] items-center gap-x-4 py-3">
@@ -119,7 +157,7 @@ export function StaffingSection() {
         </Card>
       </div>
 
-      <Card>
+      <Card className="comparison">
         <table className="w-full text-left text-sm sm:text-base">
           <caption className="mb-3 text-left font-medium">Расчётная норма и подрядчик</caption>
           <thead className="text-sm text-muted">
@@ -127,14 +165,20 @@ export function StaffingSection() {
               <th scope="col" className="py-2 pr-3 font-normal">
                 <span className="sr-only">Показатель</span>
               </th>
-              <th scope="col" className="py-2 pr-3 font-normal">Расчёт</th>
-              <th scope="col" className="py-2 font-normal">Подрядчик</th>
+              <th scope="col" className="py-2 pr-3 font-normal">
+                Расчёт
+              </th>
+              <th scope="col" className="py-2 font-normal">
+                Подрядчик
+              </th>
             </tr>
           </thead>
           <tbody className="divide-y divide-line">
             {COMPARISON.map((row) => (
               <tr key={row.label}>
-                <th scope="row" className="py-3 pr-3 font-normal">{row.label}</th>
+                <th scope="row" className="py-3 pr-3 font-normal">
+                  {row.label}
+                </th>
                 <td className="py-3 pr-3 font-semibold">{row.own}</td>
                 <td className="py-3 font-semibold">{row.contractor}</td>
               </tr>
@@ -142,8 +186,11 @@ export function StaffingSection() {
           </tbody>
         </table>
         <p className="mt-4 border-t border-line pt-4 text-sm text-muted">
-          Расчёт сделан для среднего дня и не показывает вечерний пик. В день запуска контактов в {num(launchTimes)} раза больше, чем в обычный день августа, и резерв{" "}
-          {STAFFING.reserveMinPct}–{STAFFING.reserveMaxPct}% такой пик не закрывает.
+          По часам хватает {staffing.shiftsPerWeek} смен в неделю. Для ежедневного выхода по{" "}
+          {staffing.inShift} человек нужно {staffing.inShift * daysPerWeek} смен. При графике 5/2 это те же{" "}
+          {staffing.baseStaff} человек. Резерв — допущение для отпусков и болезней. В день запуска контактов в{" "}
+          {num(launchTimes)} раза больше, чем в обычный день августа, и резерв {STAFFING.reserveMinPct}–
+          {STAFFING.reserveMaxPct}% такой пик не закрывает.
         </p>
       </Card>
     </Section>
