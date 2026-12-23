@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+
+  --color-page: #f7f7f5;
+  --color-card: #ffffff;
+  --color-line: #e3e3de;
+  --color-ink: #1c1f24;
+  --color-muted: #5c6169;
+  --color-quiet: #c6c9ce;
+  --color-track: #ecedeb;
+
+  --color-accent: #1e4a8c;
+  --color-accent-soft: #edf2f9;
+
+  /* Префикс status- обязателен: цвет «balance» перекрыл бы утилиту text-balance. */
+  --color-status-deficit: #9c3a35;
+  --color-status-deficit-soft: #f8eceb;
+  --color-status-balance: #2f6b4a;
+  --color-status-balance-soft: #e9f3ed;
+  --color-status-reserve: #535961;
+  --color-status-reserve-soft: #eeeff0;
+}
+
+html {
+  scrollbar-gutter: stable;
+}
+
+/* Фон html виден в полосе на месте скроллбара: затемняем его вместе со страницей. */
+html:has(dialog[open]) {
+  overflow: hidden;
+  background: color-mix(in srgb, var(--color-ink) 40%, var(--color-page));
+}
+
+body {
+  background: var(--color-page);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+/* Крупный слайдер: 44px по высоте для пальца, дорожка и бегунок рисуются отдельно. */
+.range {
+  appearance: none;
+  width: 100%;
+  height: 44px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.range::-webkit-slider-runnable-track {
+  height: 8px;
+  border-radius: 4px;
+  background: linear-gradient(to right, var(--color-accent) var(--fill), var(--color-track) var(--fill));
+}
+
+.range::-moz-range-track {
+  height: 8px;
+  border-radius: 4px;
+  background: linear-gradient(to right, var(--color-accent) var(--fill), var(--color-track) var(--fill));
+}
+
+.range::-webkit-slider-thumb {
+  appearance: none;
+  width: 32px;
+  height: 32px;
+  margin-top: -12px;
+  border: 3px solid var(--color-card);
+  border-radius: 50%;
+  background: var(--color-accent);
+  box-shadow: 0 1px 4px rgb(28 31 36 / 0.3);
+}
+
+.range::-moz-range-thumb {
+  width: 26px;
+  height: 26px;
+  border: 3px solid var(--color-card);
+  border-radius: 50%;
+  background: var(--color-accent);
+  box-shadow: 0 1px 4px rgb(28 31 36 / 0.3);
+}
