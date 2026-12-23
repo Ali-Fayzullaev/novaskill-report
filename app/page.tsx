@@ -3,6 +3,7 @@ import { GrowthSection } from "@/components/GrowthSection";
 import { Hero } from "@/components/Hero";
 import { RecommendationProvider } from "@/components/RecommendationModal";
 import { SpeedSection } from "@/components/SpeedSection";
+import { StaffingSection } from "@/components/StaffingSection";
 
 export default function Page() {
   return (
@@ -12,6 +13,7 @@ export default function Page() {
         <GrowthSection />
         <SpeedSection />
         <FunnelSection />
+        <StaffingSection />
       </main>
       <footer className="mx-auto max-w-[1100px] px-4 pb-10 text-sm text-muted sm:px-6">
         Компания и цифры условные: тестовое задание. Период наблюдения: июнь–август 2026 года.
