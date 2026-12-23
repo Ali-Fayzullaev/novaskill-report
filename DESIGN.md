@@ -57,3 +57,10 @@ Use case: photorealistic-natural. A single premium cinematic full bleed editoria
 ### public/evening.webp
 
 Use case: photorealistic-natural. A wide 2:1 single cinematic editorial photograph, a modern high-rise office at blue hour, city lights visible through glass, rich charcoal shadows, streaks of warm amber and soft orange bokeh. A candid medium wide shot of a small sales team of young adult professionals with headsets in profile at their monitors on the RIGHT HALF, viewed through subtle glass reflections. On the right at x=73% in sharp focus a man with short brown hair and glasses wearing a headset looking at a monitor. Tactile, film grain, deep contrast, low light. LEFT half near-black defocused negative space. No words, letterforms, UI, watermark, branding, logos or typography.
+
+## Третий этап. От знака к графику
+
+- Открыть отчёт объёмным знаком N из светящихся частиц. При прокрутке преобразовать знак в столбцы для трёх месяцев. Высоту привязать к количеству контактов, над каждым столбцом показать точное значение. Прямой переход к разделу должен показывать полностью собранный график.
+- Разместить фотографии в разделах о вечернем пике и пилоте. Показать время ожидания крупным циферблатом. Связать точки в воронке с числом клиентов на этапе и подсветить места в смене по выбранному сценарию.
+- Оставить нативный скролл, доступ с клавиатуры, остановку движения и статичный режим. Экономить ресурсы на телефоне и при скрытой вкладке. Данные, PDF, ссылки, презентация и переключатели должны работать без графического ускорения.
+- Проверить в Chrome на разных ширинах. Целевые показатели — Lighthouse Performance от 90 на контрольном прогоне и плавность вплоть до 60 кадров в секунду на производительном устройстве.

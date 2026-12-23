@@ -1,30 +1,31 @@
 import { MONTHS, type MonthId } from "@/lib/data";
 
-type Props = {
-  metric: "contactsPerDay" | "hotPerDay";
+export function MonthlyBars({
+  selected,
+  onChange,
+}: {
   selected: MonthId;
-  onChange: (value: MonthId) => void;
-  label: string;
-};
-
-export function MonthlyBars({ metric, selected, label, onChange }: Props) {
-  const max = Math.max(...MONTHS.map((m) => m[metric]));
+  onChange: (month: MonthId) => void;
+}) {
+  const max = Math.max(...MONTHS.map((m) => m.contactsPerDay));
   return (
-    <div className="month-plot">
-      <h3>{label}</h3>
-      <div className="columns">
-        {MONTHS.map((m, i) => (
-          <button key={m.id} aria-pressed={selected === m.id} onClick={() => onChange(m.id)}>
-            <span
-              className="column"
-              style={{ height: (m[metric] / max) * 74 + "%", animationDelay: i * 90 + "ms" }}
-            >
-              <strong>{m[metric]}</strong>
-            </span>
-            {m.label}
-          </button>
-        ))}
-      </div>
+    <div className="bar-labels" role="group" aria-label="Тёплые контакты в день">
+      {MONTHS.map((m) => (
+        <button key={m.id} aria-pressed={selected === m.id} onClick={() => onChange(m.id)}>
+          <strong
+            style={
+              {
+                bottom: (100 * m.contactsPerDay) / max + "%",
+                "--h": (40 * m.contactsPerDay) / max + "cqw",
+              } as React.CSSProperties
+            }
+          >
+            {m.contactsPerDay}
+          </strong>
+          <span>{m.label}</span>
+        </button>
+      ))}
+      <p>Тёплые контакты в день</p>
     </div>
   );
 }
