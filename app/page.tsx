@@ -1,3 +1,4 @@
+import { FunnelSection } from "@/components/FunnelSection";
 import { GrowthSection } from "@/components/GrowthSection";
 import { Hero } from "@/components/Hero";
 import { RecommendationProvider } from "@/components/RecommendationModal";
@@ -10,6 +11,7 @@ export default function Page() {
         <Hero />
         <GrowthSection />
         <SpeedSection />
+        <FunnelSection />
       </main>
       <footer className="mx-auto max-w-[1100px] px-4 pb-10 text-sm text-muted sm:px-6">
         Компания и цифры условные: тестовое задание. Период наблюдения: июнь–август 2026 года.
